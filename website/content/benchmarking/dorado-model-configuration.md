@@ -14,7 +14,7 @@ Measure the runtime cost of switching from Fast to HAC and of enabling modified-
 
 ### Experimental Setup / Methodology
 
-The exploratory tests on [Apple M2](../systems/ege-m2.md) compared Fast and HAC on [D2](../datasets/D2.md), 4,000 real Zymo fecal reads, and [D3](../datasets/D3.md), 200 Squigulator-simulated *E. coli* reads. The surrounding work used Dorado 2.1.2 on Metal. Exact builds, Fast/HAC model identifiers, commands and timing boundaries for these particular runs are unverified. The D3 dataset record lists BLOW5. The actual input to the caller or a conversion step remains undocumented.
+The exploratory tests on [Apple M2](../systems/ege-m2.md) compared Fast and HAC on [D2](../datasets/D2.md), 4,000 real Zymo fecal reads, and [D3](../datasets/D3.md), 200 Squigulator-simulated *E. coli* reads. The recovered D2 candidate has R10.4.1 acquisition metadata and a 5 kHz sample rate. Its identity as the original run input still needs confirmation. The surrounding work used Dorado 2.1.2 on Metal. Exact builds, Fast/HAC model identifiers, commands and timing boundaries for these particular runs are unverified. The D3 dataset record lists BLOW5. The actual input to the caller or a conversion step remains undocumented.
 
 ### Results
 

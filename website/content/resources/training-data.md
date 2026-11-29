@@ -2,6 +2,8 @@
 
 **A larger, non-human R10.4.1 raw-signal source has been identified for a training pilot.** The sources below document signal and reference availability. Project 22 has yet to verify individual files, prepare labels, or train on this data. [D1](../datasets/D1.md) remains the 59-read historical smoke-test input. The candidate follows the non-human scope stated in the progress report. [Source reconciliation](../docs/sources.md)
 
+The team also has a 48,000-read R10.4.1 Zymo benchmark workload in [POD5 (D6)](../datasets/D6.md) and [BLOW5 (D7)](../datasets/D7.md). These files contain the same reads, including every read in the recovered [D2 candidate](../datasets/D2.md). No training labels or held-out reference set have been verified for the Zymo workload.
+
 ## Primary candidate: Stanford fruit fly ISO-1
 
 | Item | Published evidence |

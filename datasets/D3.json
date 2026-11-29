@@ -21,6 +21,7 @@
   ],
   "limitations": [
     "Generator command/version, random seed, pore model, reference and scoring method missing.",
-    "Reported 86.7%/92.6% cannot be generalized to biological samples."
+    "Reported 86.7%/92.6% cannot be generalized to biological samples.",
+    "The November 29 Drive export did not contain the reported 200-read simulated BLOW5 (DA). Its similarly named 4,000-read POD5 carries Zymo acquisition metadata, and the included K-12 reference FASTA has no verified connection to the historical simulation."
   ]
 }

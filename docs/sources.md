@@ -1,5 +1,14 @@
 # Evidence register
 
+## Team Drive dataset inspection on 2026-11-29
+
+Source **DA** is the downloaded team testing folder supplied on November 29. The file hashes are in the dataset cards. POD5 0.3.49 supplied the run metadata, read IDs, calibration and per-read sample counts for all three POD5 files. The BLOW5 header and zlib records supplied the corresponding metadata for D7, with sample counts read from the SVB-ZD signal headers. [POD5 reader reference](https://software-docs.nanoporetech.com/pod5/latest/reference/api/reader/) · [SLOW5 format](https://hasindu2008.github.io/slow5specs/slow5-v1.0.0.pdf)
+
+- The downloaded `sample.pod5` matches the historical D1 SHA-256. Its run metadata confirms FLO-PRO114, SQK-LSK114 and 5 kHz.
+- `E.coli_R10.4.1.pod5` contains 4,000 reads with ZymoBIOMICS Fecal Reference acquisition metadata. All 4,000 read IDs, sample counts, sampling rates and calibration fields match reads in D6. The reported D2 sample type and count make this the likely D2 file. The historical run did not preserve an input hash.
+- D6 POD5 and D7 BLOW5 contain the same 48,000 read IDs in the same order, with matching per-read sample counts, sample rates and calibration within floating-point precision. Both total 1,936,150,616 raw samples. The audit did not compare individual signal values. The acquisition metadata identify PromethION flow cell PAU85136 from the [ONT ZymoBIOMICS Fecal Reference release](https://epi2me.nanoporetech.com/zymo_fecal_2025.05/).
+- The export includes `ecoli_K12_NC_000913.3.fasta`, a 4,641,652-base *E. coli* K-12 MG1655 reference with SHA-256 `6b195feda4c66140f6762742eb8b30c2652f02b45878b174f5b00ef85ecc95d7`. Its association with the historical Squigulator run or a reference-scored Zymo subset is unverified. The reported 200-read D3 BLOW5 was absent from this export.
+
 ## D5 accuracy follow-up — 2026-11-23
 
 Source **BC**: Original `accuracy.json` and `alignments.csv` from scoring BLITZ-007 run 1 with the repository reference-accuracy script (pinned commit `5db279483d38ed8d7efc303e5561060ecd450b87`) and mappy 2.31. Original uploads are preserved under `results/raw/brian-7800x3d/blitz/reference-accuracy/BLITZ-010/`; their hashes are in the experiment record and derived comparison JSON. Every numeric summary field was recomputed from the CSV and the 4,467 unique read IDs match E’s SOCALL-001/002 records. The original FASTQs and signals were not supplied or independently realigned here. This is new alignment evidence, not another basecalling/timing/power run. See the [comparison](../benchmarking/d5-accuracy.md) for definitions, settings and limitations.

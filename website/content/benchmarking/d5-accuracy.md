@@ -77,7 +77,7 @@ Inspect poor alignments and unaligned regions, then evaluate changes to SoCall n
 
 ## Reproduction
 
-Use Python 3.12 with `mappy==2.31` to repeat the alignment step. Install the Ubuntu `zlib1g-dev` build dependency if mappy must be compiled. Use the retained BLITZ-007 `run1.fastq` and the D5 reference from the [dataset card](../datasets/D5.md), verify hashes, and run from `~/capstone-blitz/comparison-d5`:
+Use Python 3.12 with `mappy==2.31` to repeat the alignment step. Install the Ubuntu `zlib1g-dev` build dependency if mappy must be compiled. Use the retained BLITZ-007 `run1.fastq` and extract `Acinetobacter_pittii_16-377-0801_reference.fasta.gz` from [Wick’s reference genomes](https://doi.org/10.26180/5c5a5fcf72e40). Verify the reference SHA-256 above, save it as `reference.fasta`, and run from `~/capstone-blitz/comparison-d5`:
 
 ```bash
 python reference_accuracy.py \

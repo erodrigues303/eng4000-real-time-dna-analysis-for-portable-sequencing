@@ -56,10 +56,12 @@ Sources: B pp.9,11–15 and P pp.13,15–16; [all tables and provenance](results
 | Dataset              | Recorded input                                                              | Use                                                         |
 | -------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | [D1](datasets/D1.md) | DeepMod2 v0.3.0; human; 59 POD5 reads; Dorado-detected R10.4.1/E8.2/400 bps | Smoke and preliminary comparison; not a training corpus.    |
-| [D2](datasets/D2.md) | ONT Zymo fecal; 4,000 POD5 reads                                            | Exploratory model-tier evaluation; chemistry/reference TBD. |
+| [D2](datasets/D2.md) | ONT Zymo fecal; 4,000 POD5 reads; recovered R10.4.1 / 5 kHz file             | Likely input to the historical model-tier evaluation.       |
 | [D3](datasets/D3.md) | Squigulator E. coli; 200 BLOW5 reads                                        | Simulation; generator and scoring details TBD.              |
 | [D4](datasets/D4.md) | Blitz fixture; 48 FAST5 reads; 9,033,454 samples; inspected 4 kHz metadata  | Regression/thread scaling; old R9.4-labelled acquisition.   |
 | [D5](datasets/D5.md) | Wick A. pittii; 4,467 FAST5 reads; 1,290,238,981 samples; 4 kHz             | Larger workload/evaluation; archive hashes and Wick reference genome recorded. |
+| [D6](datasets/D6.md) | ONT Zymo fecal; 48,000 POD5 reads; R10.4.1 / 5 kHz                         | Available benchmark input. The D2 candidate's reads are included. |
+| [D7](datasets/D7.md) | ONT Zymo fecal; 48,000 BLOW5 reads; R10.4.1 / 5 kHz                        | Paired with D6 by read ID, order, sample count and calibration. |
 
 R10.4.1 training data and separately held-out reference evaluation data still need selection and documentation. No large signal files or model weights are included.
 

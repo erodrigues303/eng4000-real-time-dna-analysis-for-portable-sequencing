@@ -32,7 +32,11 @@ def outputs():
             if kind != "model":
                 lines += [f"Generated from `{path.name}`; edit the JSON and rerun the renderer.", ""]
             lines += ["| Field | Recorded value |", "|---|---|"]
-            lines += [f"| {key.replace('_', ' ')} | {cell(value)} |" for key, value in record.items()]
+            lines += [
+                f"| {key.replace('_', ' ')} | {cell(value)} |"
+                for key, value in record.items()
+                if key != "reference_ground_truth"
+            ]
             lines += ["", "Source IDs refer to the [evidence register](../docs/sources.md). Unknown fields are not inferred from product names or chemistry."]
             yield path.with_suffix(".md"), "\n".join(lines) + "\n"
     records = json.loads((ROOT / "results/summaries/report-observations.json").read_text(encoding="utf-8"))

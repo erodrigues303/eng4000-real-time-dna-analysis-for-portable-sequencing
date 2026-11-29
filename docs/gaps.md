@@ -25,8 +25,9 @@ These gaps are evidence limitations, not invitations to infer values. `TBD — n
 ## Datasets and accuracy
 
 - D1: exact URL/subset/hash/licence, signal count, reference accession and ground truth, file-level sample rate and kit. Resolve human-data use versus stated non-human policy. It is not training data.
-- D2: accession/download/subset/hash/licence, chemistry/kit/rate, signal count and reference. Exact Fast/HAC models unknown.
-- D3: generator version/command/seed, reference/hash, simulation pore/speed/rate, signal count, licence/download and exact tested models. Reported accuracy definition/alignment unavailable.
+- D2: the recovered 4,000-read Zymo POD5 has verified signal count, chemistry, kit, rate and checksum. Recover the original M2 input hash, model IDs, and any reference or selection manifest to confirm its historical use.
+- D3: recover the 200-read BLOW5, generator version/command/seed, reference, simulated pore/rate and scoring details. The Drive export's 4,000-read POD5 and K-12 FASTA do not verify those details.
+- D6/D7: recover the original subset selection and conversion commands. File checksums, read IDs, order, sample counts, rate and calibration were verified. Raw-value equivalence and reference suitability remain open.
 - D4: biological reference (revision `15bd04b`, MIT licence and read/sample counts now recorded), all-file chemistry/rate audit, pore subrevision and motor. expected.fastq is only a regression fixture.
 - D5: exact pore subrevision/motor and possible training-data overlap. Reference genome, licences and archive SHA-256/MD5 were recorded and verified on 2026-11-19 (E).
 - All datasets: train/evaluation leakage audit and complete manifest. Find separate R10.4.1 training and held-out evaluation corpora with references and sufficient scale/diversity.

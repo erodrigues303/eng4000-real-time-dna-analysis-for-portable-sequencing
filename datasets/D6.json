@@ -1,0 +1,31 @@
+{
+  "dataset_id": "D6",
+  "name": "ZymoBIOMICS Fecal Reference, 48,000-read POD5 subset",
+  "source": "Oxford Nanopore Open Data, PromethION flow cell PAU85136, acquired 2024-02-07. Team Drive export.",
+  "download_reference": "Parent release: https://epi2me.nanoporetech.com/zymo_fecal_2025.05/ . Team subset: D6_zymo_r1041_48k.pod5 (1,660,256,808 bytes).",
+  "purpose": [
+    "benchmark/evaluation"
+  ],
+  "chemistry": "R10.4.1 / E8.2 / 400 bases/s (acquisition basecalling config)",
+  "kit_model": "FLO-PRO114M / SQK-LSK114; PromethION 48",
+  "sampling_frequency_hz": 5000,
+  "file_format": "POD5",
+  "read_count": 48000,
+  "signal_sample_count": 1936150616,
+  "reference_ground_truth": null,
+  "licence": "Parent ONT Open Data registry lists CC BY-NC 4.0; exact subset redistribution terms unverified.",
+  "checksum": {
+    "algorithm": "sha256",
+    "value": "fb1b947f60ac44b0f1ecdbe08f244725e7a96c8ffe3f868f41dcd36101399bd9",
+    "scope": "Team POD5 file, verified 2026-11-29 (DA)"
+  },
+  "training_evaluation_split": "No documented training or benchmark run. D7 has the same 48,000 read IDs, and the recovered D2 candidate shares 4,000 of them.",
+  "provenance": [
+    "DA"
+  ],
+  "limitations": [
+    "Available benchmark input. The source object manifest and the team's subset selection procedure are undocumented.",
+    "The bundled E. coli K-12 FASTA is a single-genome reference. It does not establish ground truth for the Zymo metagenome or the subset's species composition.",
+    "D6 and D7 match in read IDs, order, per-read sample count, rate and calibration within floating-point precision. Individual raw signal values have not been compared."
+  ]
+}

@@ -13,9 +13,13 @@ SoCall is the lab’s CNN–CTC basecaller with 446,893 parameters. Project 22 b
 
 The 512-channel references are 2,048,000 samples/s at D5’s 4 kHz and 2,560,000 samples/s at D1’s 5 kHz. D5 contains 4,467 reads and 1.29 billion samples. D1 is a 59-read preloaded workload. The latest runs use a TensorRT 8.2.1.9 FP16-enabled engine on the JetPack 4.6.6 TX2 GPU in MAXN with locked clocks, 4,800-sample chunks, zero overlap and batch size 64. [TX2 system](../systems/jetson-tx2-jp466.md) · [D5](../datasets/D5.md) · [D1](../datasets/D1.md)
 
-## Next engineering problem { #next-candidates }
+## Next possible steps for further optimization { #next-candidates }
 
-The D5 pipeline needs about **12.5% more throughput** to match 2,048,000 samples/s. Inference took 76.1% of the timed pass. FAST5 reading and normalization together took 15.5%. The next step is to test how much of that work can overlap inference, then measure backlog and output latency under rate-controlled replay. [TensorRT investigation](tensorrt-throughput.md#remaining-throughput-gap)
+1. **Speed up normalization.** Vectorize median/MAD normalization or test a GPU implementation compatible with the TX2’s Python 3.6 environment. Normalization accounted for **8.1%** of the timed D5 pass. [D5 stage timings](../experiments/SOCALL-021.md)
+2. **Overlap reading with inference.** Move FAST5 reading, normalization, and chunking into a producer thread that feeds a bounded queue. FAST5 reading accounted for **7.4%** of the timed D5 pass. [D5 stage timings](../experiments/SOCALL-021.md)
+3. **Batch chunks across reads.** Sweep batch sizes from 16 to 1,024 on the development machine, then test the two or three best configurations on the TX2.
+4. **Tune chunk sizes and investigate deletions.** Sweep chunk size and overlap on a D5 subset, then confirm the best setting on full D5. Investigate the source of deletion errors. The FP16-enabled TensorRT run with greedy decoding recorded a **9.6% pooled deletion rate**. [D5 output verification](output-verification.md)
+5. **Explore retraining on R10.4.1.** Build a training loop and identify versioned, reference-backed R10.4.1 datasets for about 15 isolates from non-pathogenic model organisms. Reserve independent isolates for evaluation. [R10.4.1 training-data status](../resources/training-data.md)
 
 ## Engineering investigations { #optimization-studies }
 

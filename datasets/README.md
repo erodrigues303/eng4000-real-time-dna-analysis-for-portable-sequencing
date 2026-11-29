@@ -1,7 +1,7 @@
 # Dataset catalogue
 
-D1–D5 preserve report IDs. Paired JSON and generated Markdown cards separate smoke/regression, evaluation and simulated use. None is established as a training corpus. D1's R10.4.1 label does not make its 59 reads training data.
+D1–D5 preserve report IDs. D6 and D7 follow the labels in the team Drive export. They are matching POD5 and BLOW5 views of a 48,000-read ZymoBIOMICS Fecal Reference workload at R10.4.1 and 5 kHz. The recovered 4,000-read POD5 is the likely D2 file and shares all of its read IDs with that workload. [Drive dataset inspection](../docs/sources.md#team-drive-dataset-inspection-on-2026-11-29)
 
-Find suitable R10.4.1 training AND held-out evaluation data as separate tasks: document licence, chemistry/kit, sample rate, organism, biological sample/flowcell split, signal/base labels and reference quality, and avoid train/evaluation leakage. No new candidate is presented as an existing team dataset. Do not download or commit signals to this repository; use `local-data/` or external storage and archive manifests/checksums.
+Project 22 has no documented training corpus. Preserve distinct training and held-out evaluation data with documented licence, chemistry, sample rate, organism, signal-to-base labels, reference quality, and split by biological sample or flow cell. Keep signals in `local-data/` or external storage and commit only manifests and checksums.
 
 Missing links are intentional: B's referenced Appendix D was not present in the supplied PDF. Recover exact artifacts rather than guessing similarly named downloads. D1's historical human-data use conflicts with the progress report's non-human policy; see [source reconciliation](../docs/sources.md).
