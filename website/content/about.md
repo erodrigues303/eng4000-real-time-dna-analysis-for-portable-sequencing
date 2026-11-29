@@ -2,7 +2,7 @@
 
 **Enabling Real-Time DNA Analysis for Portable Sequencing** is a York University ENG 4000 capstone project for 2026–2027, supervised by **Prof. Sebastian Magierowski**.
 
-The team comprises Eric Rodrigues, Matthew Magana, Ege Yesilyurt, Brian Changkit, Weiqin (Kevin) Situ and Krish Shah. Source: supplied weekly progress log, p.1.
+The team comprises Eric Rodrigues, Matthew Magana, Ege Yesilyurt, Brian Changkit, Weiqin (Kevin) Situ and Krish Shah.
 
 ## What is basecalling?
 
