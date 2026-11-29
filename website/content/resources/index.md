@@ -14,7 +14,7 @@ The catalogues expose the repository's canonical metadata. Missing fields are vi
 - [Experiment registry](../experiments/index.md)
 - [All report-transcribed result tables](../evidence/index.md)
 - [Evidence register and source conflicts](../docs/sources.md)
-- [MLCommons methodology alignment](../docs/mlcommons-alignment.md)
+- [MLCommons Benchmark Development](../docs/mlcommons-alignment.md)
 - [R10.4.1 training-data status](training-data.md)
 
 ## Platform notes

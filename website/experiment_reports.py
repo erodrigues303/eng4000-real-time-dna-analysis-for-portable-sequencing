@@ -113,17 +113,22 @@ TX2_SESSION_IDS = {"SOCALL-006", "SOCALL-007", "SOCALL-008", "SOCALL-009", "SOCA
                    "SOCALL-017", "SOCALL-018", "SOCALL-019", "SOCALL-020", "SOCALL-021"}
 
 
+def tx2_process_artifacts(record, root, prefix):
+    # An excluded attempt can reuse an included filename.
+    return [json.loads((root / location).read_text(encoding="utf-8")) for location in sorted(
+        item["location"] for item in record["artifacts"]
+        if item["location"].rsplit("/", 1)[-1].startswith(prefix) and "/excluded/" not in item["location"])]
+
+
+def tx2_pass_rates(stats):
+    return [p["input_samples"] / p["wall_time_s"] for s in stats for p in s["per_pass"]]
+
+
 def repeated_tx2_results(record, root):
     """Records whose process runs each wrote run-stats_<tag>.json and power-summary_<tag>.json."""
-    def kept(prefix):
-        # Excluded attempts reuse the same file names under excluded/, so select by full location.
-        return [json.loads((root / location).read_text(encoding="utf-8")) for location in sorted(
-            item["location"] for item in record["artifacts"]
-            if item["location"].rsplit("/", 1)[-1].startswith(prefix) and "/excluded/" not in item["location"])]
-
-    stats = kept("run-stats_")
-    powers = kept("power-summary_")
-    rates = [p["input_samples"] / p["wall_time_s"] for s in stats for p in s["per_pass"]]
+    stats = tx2_process_artifacts(record, root, "run-stats_")
+    powers = tx2_process_artifacts(record, root, "power-summary_")
+    rates = tx2_pass_rates(stats)
     spread = f" ± {stdev(rates):,.0f}" if len(rates) > 1 else ""
     summary = [
         ("Mean ± sample SD over timed passes (samples/s)" if len(rates) > 1 else "Signal throughput (samples/s)",
@@ -324,9 +329,9 @@ def experiment_page(record, report, system, dataset, models, selectors, tables, 
         sections.append("The scope and timing window of the recorded power readings are unverified. They cannot be used to estimate energy.")
     links = []
     if related:
-        links.extend(f"[{study['title']}](../benchmarking/{slug}.md)" for slug, study in related)
+        links.extend(f"[{study['title']}](../{path})" for path, study in related)
     elif is_socall:
-        links.append("[SoCall Engineering: Baseline characterization](../socall/index.md#baseline-characterization)")
+        links.append("[SoCall Engineering](../socall/index.md)")
     links.append(f"[Machine-readable configuration](../configs/experiments/{eid}.yaml)")
     if eid == "BLITZ-010":
         scored = "../results/raw/brian-7800x3d/blitz/reference-accuracy/BLITZ-010"

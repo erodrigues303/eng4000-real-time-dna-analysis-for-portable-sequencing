@@ -8,7 +8,7 @@ title: "DeepNano-Blitz vs SoCall: Reference Accuracy on D5"
 
 ## Objective
 
-Compare mapping and reference identity for DeepNano-Blitz network 64 / beam 5 and two FP32 SoCall decoder configurations on the same D5 reads.
+Compare mapping and reference identity for DeepNano-Blitz network 64 / beam 5 and the original Apple M2 SoCall outputs on D5, then check how the latest embedded SoCall configuration scores on that dataset.
 
 ## Work Performed
 
@@ -52,13 +52,21 @@ The chart describes identity among mapped reads. The tables account for unmapped
 
 Blitz's overall median exceeds SoCall beam 5 by **7.09 percentage points**. Among reads mapped by both, the median per-read difference is **6.93 percentage points**. The paired statistic excludes mapping failures.
 
+### Jetson TX2 follow-up
+
+The TensorRT FP16-enabled greedy run processed all 4,467 D5 reads and used the same reference, alignment preset and identity definition as the original comparison.
+
+<!-- d5-accuracy:tx2 -->
+
+The TX2 result preserved the original M2 greedy median identity at the displayed precision. Blitz still scored higher on D5 at **88.09% median mapped-read identity**. The figure and paired analysis above cover the original three outputs. The SoCall investigation traces the TX2 result to its FP32 control and the recorded precision budget. [SoCall output verification](../socall/output-verification.md) · [TX2 throughput and measurement scope](../socall/tensorrt-throughput.md)
+
 ## Findings
 
 Blitz mapped more reads than either SoCall configuration and had higher identity on most shared mapped reads. SoCall beam 5 improved mapped-read identity over greedy decoding on D5. The comparison covers the tested pipelines and does not isolate which stage explains the gap.
 
 ## Limitations
 
-- The comparison used one bacterial isolate and one frozen output per configuration. Consensus accuracy, variant accuracy and clinical performance were outside its scope.
+- The comparison and TX2 follow-up used one bacterial isolate and one saved output per configuration. Consensus accuracy, variant accuracy and clinical performance were outside their scope.
 - Primary local alignments can omit difficult read ends and other unaligned regions. This analysis did not specifically evaluate split alignments or circular-reference boundaries.
 - Basecalling hardware, models, preprocessing and decoding differed. The comparison provides no controlled speed, memory, energy or live-throughput measurement. BLITZ-007 timing and BLITZ-008 package energy are separate experiments.
 - FASTQs remain outside the repository. The comparison did not independently re-hash or realign them or re-hash the input signals. Identical output IDs verify matching read identifiers.

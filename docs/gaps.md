@@ -20,7 +20,7 @@ These gaps are evidence limitations, not invitations to infer values. `TBD — n
 - Slorado: full HAC v5 identifier/chemistry, code version/commit, architecture/precision/runtime and converted input identity.
 - Coral: exact model/version/weights, architecture depth/parameters, chemistry/sample rate, training data and CPU feasibility. Source review is not execution.
 - Bonito: reviewed configurations are not a uniquely identified tested model; historical platform restrictions need version-pinned verification before deployment.
-- SoCall: publication permission; training data, normalization and chunk size are from supervisor recollection only; embedded (TX2) baseline. Reference-accuracy baseline on a laptop exists (SOCALL-001/002). Keep unpublished architecture and private weights outside the public repository. Profile before optimizing.
+- SoCall: training-data provenance, original training normalization and private implementation revisions remain open. The repository records D5 reference scores and TX2 stage timing for baseline and optimized variants (SOCALL-001–021). Kernel-level profiling, sustained streaming and fixed-point validation remain open.
 
 ## Datasets and accuracy
 
@@ -53,5 +53,5 @@ These gaps are evidence limitations, not invitations to infer values. `TBD — n
 6. **Define and implement reference accuracy analysis** — Ege/team: reference/aligner/scoring/filtering and quality thresholds. Acceptance: reproducible mapped-fraction/coverage/error report on an identified evaluation set, distinct from predicted Q and regression equality.
 7. **Implement minimal experiment runner and artifact capture** — Team: one tool first, explicit stage/full timing, one warm-up plus repeated measurements, exit/output checks and manifests. Acceptance: teammate reproduces one D5 baseline using recorded commands and configs.
 8. **Repeat controlled Dorado/Slorado and sustained comparisons** — Matthew/Ege: fixed data/model/output, conversion identity, cache policy and repeated scoped measurements. Acceptance: isolate format effects or clearly explain why a matched comparison is unavailable.
-9. **Establish SoCall correctness and baseline before profiling** — Team: permitted local setup, verified compatible data, reference outputs, scoped timing/memory/power; then profile stage bottlenecks. Acceptance: reproducible baseline before any optimization claims.
+9. **Measure sustained SoCall execution** — Repeat the full D5 run, profile remaining inference and input costs, then test rate-controlled replay with bounded queues, output latency, thermal behavior and reference checks.
 10. **Specify streaming workload and MLCommons mapping** — Team: pin external rules, arrival/queue/deadline policy, quality gate and documented deviations. Acceptance: reviewed replay specification followed by sustained latency/backlog measurements; no premature compliance claim.

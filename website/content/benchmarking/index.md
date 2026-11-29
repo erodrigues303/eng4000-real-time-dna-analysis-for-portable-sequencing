@@ -2,6 +2,8 @@
 
 Technical investigations into nanopore basecalling performance, accuracy, energy efficiency, and embedded execution.
 
+See how these investigations inform the proposed workload and measurement design. [MLCommons Benchmark Development](../docs/mlcommons-alignment.md)
+
 ## Technical Investigations
 
 ---
@@ -43,6 +45,6 @@ Technical investigations into nanopore basecalling performance, accuracy, energy
 >
 > | Investigation | Scope |
 > |---|---|
-> | [DeepNano-Blitz vs SoCall: Reference Accuracy on D5](d5-accuracy.md) | Reference-based mapping and sequence identity evaluation on D5 |
+> | [DeepNano-Blitz vs SoCall: Reference Accuracy on D5](d5-accuracy.md) | Reference mapping and identity on D5, including the Jetson TX2 TensorRT follow-up |
 
 ---

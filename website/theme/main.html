@@ -11,13 +11,14 @@
   <script src="{{ 'assets/site.js' | url }}" defer></script>
 </head>
 {% set experiment = page and page.file.src_uri.startswith('experiments/') and page.file.src_uri != 'experiments/index.md' %}
-<body{% if page and (experiment or page.file.src_uri.startswith('benchmarking/')) %} class="technical-report"{% endif %}>
+{% set socall_report = page and page.file.src_uri.startswith('socall/') and page.file.src_uri != 'socall/index.md' %}
+<body{% if page and (experiment or socall_report or page.file.src_uri.startswith('benchmarking/')) %} class="technical-report"{% endif %}>
 <a class="skip" href="#content">Skip to content</a>
 <header class="header"><div class="header-inner">
   <a class="brand" href="{{ '.' | url }}"><span class="brand-mark" aria-hidden="true">P22</span>Project 22</a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="global-nav" hidden>Menu</button>
   <nav id="global-nav" aria-label="Main navigation">
-    {% for item in nav %}{% if item.title != 'Home' %}<a href="{{ item.url | url }}" {% if item.active %}aria-current="page"{% endif %}>{{ item.title }}</a>{% endif %}{% endfor %}
+    {% for item in nav %}{% if item.title != 'Home' %}<a href="{{ item.url | url }}" {% if item.active %}aria-current="page"{% elif socall_report and item.title == 'SoCall' %}aria-current="true"{% endif %}>{{ item.title }}</a>{% endif %}{% endfor %}
   </nav>
 </div></header>
 {% set contextual = page and page.file.src_uri.startswith(('docs/', 'models/', 'datasets/', 'systems/')) %}
@@ -28,14 +29,13 @@
   <a href="{{ 'models/' | url }}">Models & basecallers</a>
   <a href="{{ 'datasets/' | url }}">Datasets</a>
   <a href="{{ 'systems/' | url }}">Hardware & environments</a>
-  <a href="{{ 'resources/reproduce/' | url }}">Reproduction guide</a>
   <a href="{{ 'docs/methodology/' | url }}">Metric definitions</a>
-  <a href="{{ 'docs/mlcommons-alignment/' | url }}">MLCommons alignment</a>
-  <a href="{{ 'docs/sources/' | url }}">Evidence & conflicts</a>
+  <a href="{{ 'docs/mlcommons-alignment/' | url }}">MLCommons benchmark development</a>
   {% if page.toc %}<p class="eyebrow">On this page</p>{% for item in page.toc %}{% for child in item.children %}<a href="{{ child.url }}">{{ child.title }}</a>{% endfor %}{% endfor %}{% endif %}
 </aside>{% endif %}
 <main id="content" tabindex="-1">
+{% if socall_report %}<nav aria-label="Engineering section"><a href="{{ 'socall/' | url }}">SoCall Engineering</a></nav>{% endif %}
 {% if page %}{{ page.content }}{% else %}<h1>Page not found</h1><p>Return to the <a href="{{ '.' | url }}">research homepage</a>.</p>{% endif %}
 </main></div>
-<footer><span>Project 22 · York University · ENG 4000</span></footer>
+<footer><span>Project 22 · York University · ENG 4000 · <a href="{{ config.repo_url }}">Repository</a> </span></footer>
 </body></html>

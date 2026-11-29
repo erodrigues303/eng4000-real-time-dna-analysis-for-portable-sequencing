@@ -5,12 +5,13 @@ import re
 import shutil
 import sys
 from pathlib import Path
+from statistics import mean
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / ".site-docs"
 sys.path.insert(0, str(ROOT / "harness/analysis"))
 sys.path.insert(0, str(ROOT / "website"))
-from experiment_reports import experiment_page
+from experiment_reports import compact_table, experiment_page, json_artifact, tx2_pass_rates, tx2_process_artifacts
 from validate_metadata import main as validate_metadata
 from render_summaries import evidence_table_body, outputs
 
@@ -30,6 +31,22 @@ def table_markup(table, heading_level=2):
     key = html.escape(table["key"], quote=True)
     title = html.escape(table["title"])
     return f'<{tag} id="{key}">{title}</{tag}>\n\n{evidence_table_body(table)}\n\n'
+
+
+def socall_milestones(records):
+    rows = []
+    for eid, label, scope in [
+        ("SOCALL-004", "Original TX2 baseline", "D1 preloaded, 4 processes / 8 passes"),
+        ("SOCALL-011", "First TX2 D5 baseline", "D5 FAST5 through FASTQ, 1 pass"),
+        ("SOCALL-019", "Latest D1 result", "D1 preloaded, 3 processes / 15 passes"),
+        ("SOCALL-021", "Latest D5 result", "D5 FAST5 through FASTQ, 1 pass"),
+    ]:
+        stats = tx2_process_artifacts(records[eid], ROOT, "run-stats_")
+        rate = mean(tx2_pass_rates(stats))
+        rows.append((f"[{label} ({eid})](../experiments/{eid}.md)", f"{rate:,.0f}",
+                     f"{rate / 2_048_000:.2%}", f"{rate / 2_560_000:.2%}" if records[eid]["dataset_id"] == "D1" else "—",
+                     scope))
+    return compact_table(["Experiment", "Samples/s", "4 kHz target", "5 kHz target", "Timed workload"], rows)
 
 
 def chart(table):
@@ -110,21 +127,33 @@ def on_config(config):
                        ("mean_identity_difference_pp", "Mean paired identity difference (pp)")]:
         values = [f"{d5['paired'][eid][key]:.2f}" if key.endswith("_pp") else f"{d5['paired'][eid][key]:,}" for eid in ["SOCALL-001", "SOCALL-002"]]
         lines.append("| " + " | ".join([label] + values) + " |")
-    report_path = OUT / "benchmarking/d5-accuracy.md"
-    report_path.write_text(report_path.read_text(encoding="utf-8").replace("<!-- d5-accuracy:summary -->", summary_table).replace("<!-- d5-accuracy:paired -->", "\n".join(lines)), encoding="utf-8")
     records = [read(p.relative_to(ROOT)) for p in sorted((ROOT / "configs/experiments").glob("*.yaml"))]
-    ids = {r["experiment_id"] for r in records}
-    for slug, study in studies.items():
+    records_by_id = {record["experiment_id"]: record for record in records}
+    ids = records_by_id.keys()
+    latest_d5 = json_artifact(records_by_id["SOCALL-021"], ROOT, "accuracy.json")
+    followup = compact_table(
+        ["D5 output", "Median mapped-read identity", "Reads mapped"],
+        [("[TX2 TensorRT FP16-enabled greedy (SOCALL-021)](../experiments/SOCALL-021.md)",
+          f"{latest_d5['median_identity']:.2%}", f"{latest_d5['mapped_fraction']:.2%}")])
+    report_path = OUT / "benchmarking/d5-accuracy.md"
+    report = report_path.read_text(encoding="utf-8")
+    report_path.write_text(report.replace("<!-- d5-accuracy:summary -->", summary_table)
+                           .replace("<!-- d5-accuracy:paired -->", "\n".join(lines))
+                           .replace("<!-- d5-accuracy:tx2 -->", followup), encoding="utf-8")
+    landing = OUT / "socall/index.md"
+    landing.write_text(landing.read_text(encoding="utf-8").replace(
+        "<!-- socall:milestones -->", socall_milestones(records_by_id)), encoding="utf-8")
+    for path, study in studies.items():
         if set(study["experiments"]) - ids or set(study["tables"]) - tables.keys():
-            raise ValueError(f"Invalid study references: {slug}")
-        if not (OUT / f"benchmarking/{slug}.md").exists():
-            raise ValueError(f"Missing study: {slug}")
-        report_path = OUT / f"benchmarking/{slug}.md"
+            raise ValueError(f"Invalid study references: {path}")
+        report_path = OUT / path
+        if not report_path.is_file():
+            raise ValueError(f"Missing study: {path}")
         report = report_path.read_text(encoding="utf-8")
         def evidence(match):
             key = match.group(1)
             if key not in study["tables"]:
-                raise ValueError(f"Undeclared evidence table {key} in {slug}")
+                raise ValueError(f"Undeclared evidence table {key} in {path}")
             return table_markup(tables[key], heading_level=3)
         report = re.sub(r"<!-- evidence:([a-z0-9-]+) -->", evidence, report)
         report_path.write_text(report, encoding="utf-8")
@@ -136,7 +165,7 @@ def on_config(config):
     registry = []
     for record in records:
         eid = record["experiment_id"]
-        related = [(slug, study) for slug, study in studies.items() if eid in study["experiments"]]
+        related = [(path, study) for path, study in studies.items() if eid in study["experiments"]]
         selectors = associations.get(eid, {})
         if selectors.keys() - tables.keys():
             raise ValueError(f"Unknown evidence table for {eid}")

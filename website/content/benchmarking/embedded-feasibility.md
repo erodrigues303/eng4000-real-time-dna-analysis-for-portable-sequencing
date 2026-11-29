@@ -48,3 +48,4 @@ Recover the port patch and pinned build manifest. Validate VDD_IN scaling agains
 
 - [BLITZ-009](../experiments/BLITZ-009.md)
 - [DeepNano-Blitz CPU Scaling and Energy Efficiency](cpu-parallelism.md)
+- [SoCall on the reflashed TX2 GPU](../socall/tensorrt-throughput.md) used different workloads, software and timing boundaries.

@@ -1,5 +1,5 @@
 {
-  "initial-basecaller-setup": {
+  "benchmarking/initial-basecaller-setup.md": {
     "title": "Initial Basecaller Setup and Evaluation",
     "experiments": [
       "DORADO-001",
@@ -7,7 +7,7 @@
     ],
     "tables": []
   },
-  "hardware-throughput": {
+  "benchmarking/hardware-throughput.md": {
     "title": "Dorado Cross-Platform Performance",
     "experiments": [
       "DORADO-001",
@@ -23,7 +23,7 @@
       "dorado-power"
     ]
   },
-  "cpu-parallelism": {
+  "benchmarking/cpu-parallelism.md": {
     "title": "DeepNano-Blitz CPU Scaling and Energy Efficiency",
     "experiments": [
       "BLITZ-003",
@@ -44,7 +44,7 @@
       "weiqin-power-scaling"
     ]
   },
-  "embedded-feasibility": {
+  "benchmarking/embedded-feasibility.md": {
     "title": "Jetson TX2: ARM64 Port and Embedded CPU Baseline",
     "experiments": [
       "BLITZ-009"
@@ -53,7 +53,7 @@
       "tx2"
     ]
   },
-  "dorado-model-configuration": {
+  "benchmarking/dorado-model-configuration.md": {
     "title": "Dorado Model Configuration and Performance Tradeoffs",
     "experiments": [
       "DORADO-003",
@@ -63,20 +63,79 @@
       "ege-tiers"
     ]
   },
-  "pipeline-overhead": {
+  "benchmarking/pipeline-overhead.md": {
     "title": "POD5 vs BLOW5: Input Pipeline Performance",
     "experiments": [],
     "tables": [
       "formats"
     ]
   },
-  "d5-accuracy": {
+  "benchmarking/d5-accuracy.md": {
     "title": "DeepNano-Blitz vs SoCall: Reference Accuracy on D5",
     "experiments": [
       "BLITZ-007",
       "BLITZ-010",
       "SOCALL-001",
-      "SOCALL-002"
+      "SOCALL-002",
+      "SOCALL-021"
+    ],
+    "tables": []
+  },
+  "socall/tx2-baseline.md": {
+    "title": "SoCall Bring-up and Jetson TX2 Baseline",
+    "experiments": [
+      "SOCALL-001",
+      "SOCALL-002",
+      "SOCALL-003",
+      "SOCALL-004",
+      "SOCALL-005"
+    ],
+    "tables": []
+  },
+  "socall/greedy-decoder.md": {
+    "title": "Removing the Greedy CTC Decoding Bottleneck",
+    "experiments": [
+      "SOCALL-006",
+      "SOCALL-007",
+      "SOCALL-008",
+      "SOCALL-009",
+      "SOCALL-010",
+      "SOCALL-011"
+    ],
+    "tables": []
+  },
+  "socall/folding-and-precision.md": {
+    "title": "BatchNorm Folding and PyTorch FP16 on Jetson TX2",
+    "experiments": [
+      "SOCALL-012",
+      "SOCALL-013",
+      "SOCALL-014",
+      "SOCALL-015",
+      "SOCALL-016"
+    ],
+    "tables": []
+  },
+  "socall/tensorrt-throughput.md": {
+    "title": "TensorRT Inference and the MinION Throughput Gap",
+    "experiments": [
+      "SOCALL-017",
+      "SOCALL-018",
+      "SOCALL-019",
+      "SOCALL-020",
+      "SOCALL-021"
+    ],
+    "tables": []
+  },
+  "socall/output-verification.md": {
+    "title": "SoCall Output Consistency and Reference Accuracy on D5",
+    "experiments": [
+      "SOCALL-001",
+      "SOCALL-002",
+      "SOCALL-011",
+      "SOCALL-015",
+      "SOCALL-016",
+      "SOCALL-020",
+      "SOCALL-021"
     ],
     "tables": []
   }

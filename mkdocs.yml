@@ -28,5 +28,5 @@ nav:
   - Benchmarking: benchmarking/index.md
   - SoCall: socall/index.md
   - Experiments: experiments/index.md
-  - Methodology: docs/methodology.md
+  - MLCommons: docs/mlcommons-alignment.md
   - About: about.md

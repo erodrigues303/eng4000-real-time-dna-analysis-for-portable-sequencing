@@ -41,18 +41,30 @@ def test_d5_pages_show_the_mac_scored_accuracy(site, eid):
     assert f"{accuracy['mapped_fraction']:.2%}" in page
 
 
-def test_socall_overview_reports_the_tensorrt_study(site):
-    page = (site / "socall" / "index.html").read_text(encoding="utf-8")
-    assert "TensorRT engines" in page
+def test_socall_overview_links_to_the_tensorrt_study_and_reports_milestones(site):
+    overview = (site / "socall" / "index.html").read_text(encoding="utf-8")
+    assert 'href="tensorrt-throughput/"' in overview
+    assert "99.98%" in overview and "88.91%" in overview
+    assert "1,820,970" in overview
+    page = (site / "socall" / "tensorrt-throughput" / "index.html").read_text(encoding="utf-8")
+    assert "TensorRT Inference and the MinION Throughput Gap" in page
     for eid in IDS:
         assert eid in page
 
 
-def test_socall_overview_states_the_tie_aware_rule(site):
+def test_socall_output_verification_states_the_tie_aware_rule(site):
     # The page used to promise byte-identical FASTQs for every exact change, which a runtime switch can't meet.
-    page = (site / "socall" / "index.html").read_text(encoding="utf-8")
+    page = (site / "socall" / "output-verification" / "index.html").read_text(encoding="utf-8")
     assert "near-ties" in page
     assert "Changes meant to be exact must reproduce the baseline FASTQ byte for byte" not in page
+
+
+def test_phase_two_report_includes_the_tx2_followup(site):
+    page = (site / "benchmarking" / "d5-accuracy" / "index.html").read_text(encoding="utf-8")
+    assert "Jetson TX2 follow-up" in page
+    assert "88.09" in page and "97.38%" in page
+    assert "../../experiments/SOCALL-021/" in page
+    assert "../../socall/output-verification/" in page
 
 
 @pytest.mark.parametrize("eid,variant", [("SOCALL-017", None),

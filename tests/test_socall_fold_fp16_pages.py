@@ -41,9 +41,11 @@ def test_d5_pages_show_the_mac_scored_accuracy(site, eid):
     assert f"{accuracy['mapped_fraction']:.2%}" in page
 
 
-def test_socall_overview_reports_the_fold_and_fp16_study(site):
-    page = (site / "socall" / "index.html").read_text(encoding="utf-8")
-    assert "BatchNorm folding and FP16" in page
+def test_socall_folding_study_has_the_full_experiment_series(site):
+    overview = (site / "socall" / "index.html").read_text(encoding="utf-8")
+    assert 'href="folding-and-precision/"' in overview
+    page = (site / "socall" / "folding-and-precision" / "index.html").read_text(encoding="utf-8")
+    assert "BatchNorm Folding and PyTorch FP16" in page
     for eid in IDS:
         assert eid in page
 

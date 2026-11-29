@@ -46,11 +46,14 @@ def test_d5_tx2_page_shows_reference_accuracy(site):
     assert "97.31%" in page  # mapped fraction
 
 
-def test_socall_overview_no_longer_calls_the_model_int8(site):
-    page = (site / "socall" / "index.html").read_text(encoding="utf-8")
-    assert "int8/fixed-point basecaller implementation" not in page
+def test_socall_decoder_study_has_the_full_experiment_series(site):
+    overview = (site / "socall" / "index.html").read_text(encoding="utf-8")
+    assert "int8/fixed-point basecaller implementation" not in overview
+    assert 'href="greedy-decoder/"' in overview
+    page = (site / "socall" / "greedy-decoder" / "index.html").read_text(encoding="utf-8")
     for eid in NEW_IDS:
-        assert f"{eid}" in page
+        assert eid in page
+    assert "../../socall/greedy-decoder/" in _page(site, "SOCALL-010")
 
 
 def _registry_status(site, eid):

@@ -4,7 +4,7 @@ York University ENG 4000 capstone
 
 ## Research website
 
-The MkDocs research site presents two pillars—Basecaller Benchmarking and SoCall Engineering—with four question-led studies, a generated experiment registry, model/data/system catalogues, methodology and reproduction guides. See [website development and deployment](website/README.md) for the structure, evidence decisions and publishing instructions.
+The MkDocs research site presents two pillars, Basecaller Benchmarking and SoCall Engineering, with technical investigations, a generated experiment registry, shared catalogues and reproduction guides. See [website development and deployment](website/README.md).
 
 ```sh
 python -m pip install -r requirements-site.txt
@@ -15,13 +15,13 @@ python -m mkdocs serve
 
 The 2026-11-20 website audit reviewed two additional report revisions and recovered report-transcribed commands for DORADO-001–005 and BLITZ-003. These remain unverified historical commands; BLITZ-005 and other records still lack exact invocations. The [source revision crosswalk](docs/sources.md#website-audit-2026-11-20) supersedes older blanket statements below that no commands were supplied. No scientific measurement values were changed.
 
-This repository is the technical record for two connected contributions: a reproducible modern nanopore basecalling benchmark, and evidence-led characterization and optimization of **SoCall**, the lab's int8/fixed-point implementation intended for embedded NVIDIA Jetson hardware. SoCall remains one implementation under study; its correctness and performance baseline has not yet been established. Publication permission for its code and weights is unconfirmed.
+This repository documents nanopore basecalling benchmarks and the optimization of **SoCall** for embedded NVIDIA Jetson hardware. The team built a signal-to-FASTQ pipeline around the supplied FP32 weights, measured the TX2 baseline, and tested decoder, model and inference-runtime changes. Fixed-point execution remains a project objective. [SoCall Engineering](website/content/socall/index.md)
 
 Portable MinION sequencing needs computation that can keep pace with incoming signal without excessive latency, memory use or energy demand. We extend the reproducible-data-and-command philosophy of [Ryan Wick's basecalling comparison](https://github.com/rrwick/Basecalling-comparison) with model/chemistry documentation, modern hardware, power and energy, and eventual streaming tests. The course report records the capstone process; this repository records what was measured and how to reproduce it.
 
 ## Current status
 
-**Phase 1 foundation; all imported results are preliminary.** Two supplied reports were reviewed: the preliminary benchmarking report and Progress Report 1 (submitted November 6, 2026). Original commands, raw logs and port sources were not supplied. The [evidence register](docs/sources.md) records file hashes, page references and conflicts; [gaps](docs/gaps.md) records missing information. No experiment was rerun during this migration. There are no independently validated benchmark results and no established live-streaming result. SoCall has a preliminary reference-accuracy baseline on D5 from a laptop (SOCALL-001/002), but no embedded performance baseline yet.
+Phase 1 benchmarking includes historical report transcriptions. Phase 2 adds saved D5 reference scoring and the SoCall TX2 baseline and optimization records. Sustained streaming remains unverified. [Evidence register](docs/sources.md) · [Open measurement questions](docs/gaps.md)
 
 | Basecaller                     | Evidence / status                                                                                           |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------- |
@@ -30,7 +30,7 @@ Portable MinION sequencing needs computation that can keep pace with incoming si
 | DeepNano-Blitz / deepnano2 0.1 | CPU regression, thread scaling, larger-workload and package-energy tests; owned ARM64 CPU port used on TX2. |
 | DeepNano-Coral                 | Source review only; CNN/int8/Edge TPU path; no execution established.                                       |
 | Bonito v1.1.0                  | Source/configuration review only; no measured run or uniquely identified tested model.                      |
-| SoCall                         | Runs unchanged from supplied FP32 weights; preliminary D5 reference accuracy (SOCALL-001/002, M2). Jetson baseline, profiling and optimization pending; private material excluded. |
+| SoCall                         | TX2 baseline, stage profile, vectorized greedy decoder, BatchNorm folding and TensorRT measured. The FP16-enabled engine reached 1.821 million samples/s on the full D5 file-processing pass (SOCALL-021). |
 
 ## Preliminary observations
 
@@ -67,7 +67,7 @@ R10.4.1 training data and separately held-out reference evaluation data still ne
 
 [Methodology](docs/methodology.md) defines stage and full-command timing, samples/s, bases/s, latency, memory, scoped power, energy, samples/J or bases/J, output consistency, reference accuracy and real-time capacity. GPU device power, CPU package power, Jetson module input and wall power are distinct. A theoretical 512-channel target is 2.56 million samples/s at 5 kHz or 2.048 million at 4 kHz; exceeding it in a short test does not establish stable queues or acceptable latency.
 
-The [MLCommons gap analysis](docs/mlcommons-alignment.md) identifies relevant principles and missing evidence. We do **not** claim MLPerf compliance or completed principle alignment. [Scenarios](configs/scenarios/) cover offline/sustained throughput, power, accuracy, streaming, chunk sweeps and format comparisons; they are definitions, not delivered execution support.
+The [MLCommons Benchmark Development page](docs/mlcommons-alignment.md) records Project 22’s evidence, prospective workload design and remaining engineering work. The [scenario definitions](configs/scenarios/) cover offline and sustained throughput, power, accuracy, streaming, chunk sweeps and format comparisons. A shared scenario runner remains to be built.
 
 ## Repository map
 
@@ -110,4 +110,4 @@ python -m pytest -q
 
 Reference accuracy for any basecaller's FASTQ: `python harness/analysis/reference_accuracy.py reads.fastq reference.fasta --out-dir <evidence folder>`. It writes `accuracy.json` (mapped fraction, median/mean/pooled identity, substitution/insertion/deletion rates, reference and FASTQ SHA-256) and per-read `alignments.csv`.
 
-Edit catalogue JSON or `results/summaries/report-observations.json`, then run the renderer without `--check` to update cards/tables. No benchmark runner is implemented in this phase; the reference-accuracy tool is the first analysis step. The next priorities are original-evidence recovery, TX2 sensor verification, model/data provenance, reference accuracy and a correctness-first SoCall baseline. See [proposed team issues](docs/gaps.md#recommended-github-issues).
+Edit catalogue JSON or `results/summaries/report-observations.json`, then run the renderer without `--check` to update cards and tables. The shipped analysis tools score and verify reference accuracy. The next SoCall priorities are repeat full-D5 measurements, remaining stage profiling and rate-controlled replay. See [open measurement questions](docs/gaps.md#recommended-github-issues).
