@@ -192,7 +192,8 @@ def on_config(config):
     write("experiments/index.md", "# Experiment registry\n Browse and search our benchmarking experiments by basecaller, hardware, or experiment ID.\n\n" + controls + '<noscript><p>Search requires JavaScript. All records remain available below.</p></noscript><table id="registry"><thead><tr><th>Experiment</th><th>Basecaller</th><th>System</th><th>Dataset</th><th>Evidence completeness</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table><p id="empty-state" hidden>No experiments match. Clear a filter or try another term.</p>\n')
     write("assets/experiments.json", json.dumps(registry, indent=2, ensure_ascii=False))
     write("evidence/index.md", "# Reported evidence tables\n\nThese are secondary report transcriptions, not recovered raw measurements. [Source hashes, page references and conflicts](../docs/sources.md). [Download canonical observations](../results/summaries/report-observations.json).\n\n" + ''.join(table_markup(t) for t in tables.values()))
-    for folder, kind in [("models", "model"), ("datasets", "dataset"), ("systems", "system")]:
+    write("models/index.md", (ROOT / "models/README.md").read_text(encoding="utf-8"))
+    for folder, kind in [("datasets", "dataset"), ("systems", "system")]:
         lines = [f"# {folder.capitalize()} catalogue", "", "Generated from canonical JSON. Unknown properties remain explicitly unverified.", ""]
         for path in sorted((ROOT / folder).glob("*.json")):
             record = read(path.relative_to(ROOT))

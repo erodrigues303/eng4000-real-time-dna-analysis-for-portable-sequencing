@@ -28,7 +28,10 @@ def outputs():
     for folder, kind in [("models", "model"), ("systems", "system"), ("datasets", "dataset")]:
         for path in sorted((ROOT / folder).glob("*.json")):
             record = json.loads(path.read_text(encoding="utf-8"))
-            lines = [f"# {record[kind + '_id']}", "", f"Generated from `{path.name}`; edit the JSON and rerun the renderer.", "", "| Field | Recorded value |", "|---|---|"]
+            lines = [f"# {record[kind + '_id']}", ""]
+            if kind != "model":
+                lines += [f"Generated from `{path.name}`; edit the JSON and rerun the renderer.", ""]
+            lines += ["| Field | Recorded value |", "|---|---|"]
             lines += [f"| {key.replace('_', ' ')} | {cell(value)} |" for key, value in record.items()]
             lines += ["", "Source IDs refer to the [evidence register](../docs/sources.md). Unknown fields are not inferred from product names or chemistry."]
             yield path.with_suffix(".md"), "\n".join(lines) + "\n"

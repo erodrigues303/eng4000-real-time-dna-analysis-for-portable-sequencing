@@ -130,7 +130,8 @@
       "enum": [
         "historical-preliminary",
         "review-only",
-        "planned-private"
+        "planned-private",
+        "measured-private"
       ]
     },
     "provenance": {

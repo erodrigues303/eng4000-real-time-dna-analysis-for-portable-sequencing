@@ -1,7 +1,5 @@
 # deepnano-coral-reviewed
 
-Generated from `deepnano-coral-reviewed.json`; edit the JSON and rerun the renderer.
-
 | Field | Recorded value |
 |---|---|
 | model id | deepnano-coral-reviewed |

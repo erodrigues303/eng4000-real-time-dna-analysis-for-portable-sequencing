@@ -12,7 +12,7 @@ Compare recorded basecalling and full-command costs for the Dorado/POD5 and Slor
 
 ## Experimental Setup / Methodology
 
-The [RTX 4070 system](../systems/matthew-4070.md) ran Dorado with [HAC v6.0.0](../models/dorado-hac-v6.md), POD5 input and BAM output, and Slorado with [HAC v5.0.0](../models/slorado-hac-v5.md), BLOW5 input and FASTQ output. The report lists basecalling-stage and full-command durations, peak GPU memory and temperature, and stage and command energy. Exact executable builds, conversion commands, matched signal identity and electrical measurement boundaries are unverified.
+The [RTX 4070 system](../systems/matthew-4070.md) ran Dorado with [HAC v6.0.0](../models/dorado-hac-v6.md), POD5 input and BAM output, and Slorado with the reported [HAC v5.0.0](../models/slorado-hac-v5.md) model, BLOW5 input and FASTQ output. The team recalls using the latest BonsonW release, which points to v0.7.0. The model card documents the matching public HAC v5 archive and the evidence needed to confirm the run's exact build and weights. The report lists basecalling-stage and full-command durations, peak GPU memory and temperature, and stage and command energy. Conversion commands, matched signal identity and electrical measurement boundaries are unverified.
 
 ## Results
 

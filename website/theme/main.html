@@ -21,11 +21,12 @@
     {% for item in nav %}{% if item.title != 'Home' %}<a href="{{ item.url | url }}" {% if item.active %}aria-current="page"{% elif socall_report and item.title == 'SoCall' %}aria-current="true"{% endif %}>{{ item.title }}</a>{% endif %}{% endfor %}
   </nav>
 </div></header>
-{% set contextual = page and page.file.src_uri.startswith(('docs/', 'models/', 'datasets/', 'systems/')) %}
+{% set registry = page and page.file.src_uri == 'experiments/index.md' %}
+{% set contextual = page and (registry or page.file.src_uri.startswith(('docs/', 'models/', 'datasets/', 'systems/'))) %}
 <div class="layout {% if contextual %}with-sidebar{% endif %}">
 {% if contextual %}<aside class="sidebar" aria-label="Research resources">
   <p class="eyebrow">Shared foundation</p>
-  <a href="{{ 'experiments/' | url }}">Experiment registry</a>
+  <a href="{{ 'experiments/' | url }}"{% if registry %} aria-current="page"{% endif %}>Experiment registry</a>
   <a href="{{ 'models/' | url }}">Models & basecallers</a>
   <a href="{{ 'datasets/' | url }}">Datasets</a>
   <a href="{{ 'systems/' | url }}">Hardware & environments</a>

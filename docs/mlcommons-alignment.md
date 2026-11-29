@@ -2,13 +2,15 @@
 
 ## Overview
 
-Project 22 is investigating whether its nanopore basecalling experiments could support a shared benchmark for multiple basecallers. The goal is to compare the speed, accuracy, memory and energy cost of turning the same signal into usable sequences, and to determine which systems can keep pace with incoming signal. The benchmark design is under development. This page records the evidence and engineering work ahead of a possible contribution.
+Project 22 uses MLPerf Inference Edge to guide the design of a shared nanopore basecalling benchmark. **Offline is the closest scenario for the recorded-file experiments.** The project already uses fixed inputs, separate reference scoring, and traceable run records in selected studies. A shared execution harness, sustained replay, and whole-system power measurements are still pending. The measurements on this site are Project 22 research results.
 
 [Basecaller Benchmarking](../benchmarking/index.md) · [SoCall Engineering](../socall/index.md) · [Benchmark Methodology](methodology.md)
 
 ## MLPerf Methodology Review
 
-Project 22 uses MLPerf Inference Edge as its main reference for Jetson-class systems. MLPerf Tiny focuses on microcontrollers and similarly constrained devices. Its energy and quality practices still inform portable-device evaluation. [MLPerf Inference Edge](https://mlcommons.org/benchmarks/inference-edge/) · [MLPerf Tiny](https://mlcommons.org/benchmarks/inference-tiny/)
+**System type, scenario, and workload.** Edge is the best fit for the Jetson deployment. Within Edge, the Whisper speech-to-text benchmark is the closest workload analogy in the reviewed rules. It transcribes recorded audio, runs Offline, and checks word error rate against a quality target. Basecalling transcribes electrical signal and our D5 study evaluates mapping fraction and read identity. Basecalling has no task definition in the reviewed Edge suite. MLPerf Tiny provides a secondary energy reference for substantially smaller devices. [MLPerf Inference Edge](https://mlcommons.org/benchmarks/inference-edge/) · [Inference benchmark definitions](https://github.com/mlcommons/inference_policies/blob/master/inference_rules.adoc) · [MLPerf Tiny](https://mlcommons.org/benchmarks/inference-tiny/)
+
+**Division and availability.** Comparing different basecaller models on the same input is analogous to the flexibility of the Open division for established tasks. Comparing SoCall runtimes with the same model is closer to the design of a Closed comparison. The private, experimental SoCall stack resembles the Research, Development, or Internal (RDI) availability category. These are methodological analogies and do not assign a submission classification. [MLPerf Inference submission guide](https://docs.mlcommons.org/inference/submission/)
 
 LoadGen starts timing after the system signals readiness, schedules requests and tracks completion. The reviewed scenario table uses a 600-second duration with scenario-specific query and sample conditions. Accuracy is checked in a separate validation run using the same implementation. [MLPerf Inference rules](https://github.com/mlcommons/inference_policies/blob/master/inference_rules.adoc)
 
@@ -19,7 +21,15 @@ LoadGen starts timing after the system signals readiness, schedules requests and
 | Multi Stream | Each query contains eight samples and follows completion of the previous query. The metric estimates 99th-percentile latency using early stopping. | Use grouped queries to study batching. Define channel occupancy and arrival timing separately. |
 | Server and Interactive | In the reviewed Datacenter rules, requests follow a Poisson arrival model and throughput is constrained by workload-specific latency limits. | Borrow the arrival-rate and latency controls. Use a measured or explicitly defined arrival pattern for nanopore replay. |
 
-Offline, Single Stream and Multi Stream are the Edge scenarios, with applicability varying by benchmark. Project 22’s proposed replay uses timestamped signal arrivals to measure queue growth and output deadlines under sustained load. [MLPerf Inference submission guide](https://docs.mlcommons.org/inference/submission/#scenarios)
+Offline, Single Stream and Multi Stream are the Edge scenarios, with applicability varying by benchmark. For nanopore replay, a recorded or explicitly defined schedule would release channel chunks independently of processing completion. The replay would track both arrivals and output availability, including queue delay, tail latency, backlog, late outputs, and drops. Single Stream and Multi Stream issue the next query after the previous one completes. The Datacenter Server scenario informs the independent arrival design, and the project would use channel timing in place of a Poisson schedule. Replay remains a proposed test. [MLPerf Inference submission guide](https://docs.mlcommons.org/inference/submission/#scenarios) · [Project 22 streaming methodology](methodology.md#real-time-capacity-and-streaming)
+
+### Power measurement and reporting
+
+MLPerf Inference Power measures whole-system AC at the wall with a supported analyzer. The workflow uses LoadGen timestamps to match the power window to the same performance run. Published results give system power for Offline and Server and energy per stream for Single Stream and Multi Stream. Project 22 currently records module-input or CPU-package telemetry. In SOCALL-021, **9.57 W** describes TX2 module input over the **734 s** capture, including setup and warm-up. The throughput figure uses the **708.5 s** file-processing interval. The two windows cannot be combined to derive efficiency for the timed interval. [MLPerf power rules](https://github.com/mlcommons/inference_policies/blob/master/power_measurement.adoc) · [Edge power result fields](https://mlcommons.org/benchmarks/inference-edge/#submission-information) · [SOCALL-021 measurement scope](../socall/tensorrt-throughput.md#power-and-memory)
+
+### Result reporting and validation
+
+MLPerf publishes scenario metrics alongside system and software descriptions, metadata, and code links. A submission packages structured results and logs for a submission checker, and pairs each performance result with a separate accuracy run of the same implementation. Project 22 links its summaries to experiment IDs, configurations, model and system records, and available evidence. D5 scoring is separate from timing, and the SoCall FP16 study applies an accuracy budget against its FP32 control. A common basecaller acceptance threshold, shared runner, uniform output logs, and independent rerun remain open. The project’s checker validates its records and saved evidence using its own format. [MLPerf results and submission guide](https://docs.mlcommons.org/inference/submission/#4-preparing-results-for-submission) · [Project 22 experiment registry](../experiments/index.md) · [SoCall accuracy budget](../socall/output-verification.md)
 
 ## Current Project Progress
 
@@ -46,8 +56,6 @@ The team can already profile an offline run, score saved outputs against a commo
 | Real-time operation | Set arrival rates, queue limits, and chunk-arrival-to-output latency endpoints. Require stable backlog and account for late and dropped input over a sustained interval. The theoretical 512-channel targets are **2,560,000 samples/s at 5 kHz** and **2,048,000 samples/s at 4 kHz**. Actual arrivals depend on active channels and acquisition conditions. |
 | Accuracy | Compare mapping fraction and reference-aligned identity with a common reference and scorer. Count missing and unmapped reads explicitly. Use output checks to distinguish repeatability from read-level differences due to precision or decoding. |
 | Power and energy | Record average and sampled peak power, integrated joules and samples/J over matching workload and measurement windows. Distinguish CPU-package, GPU-device, Jetson module-input and whole-system AC power. |
-
-MLPerf Inference Power pairs whole-system AC measurements with synchronized LoadGen timestamps from the same performance run using its prescribed analyzer workflow. The reviewed MLPerf Tiny v1.2 rules leave preprocessing and postprocessing outside the measured interval. For basecalling, we need to state explicitly when signal loading, preprocessing, decoding and output writing are timed. [MLPerf Inference Power rules](https://github.com/mlcommons/inference_policies/blob/master/power_measurement.adoc) · [MLPerf Tiny rules](https://github.com/mlcommons/tiny/blob/master/benchmark/MLPerfTiny_Rules.adoc) · [Benchmark Methodology](methodology.md)
 
 ## Readiness for an MLCommons Proposal
 

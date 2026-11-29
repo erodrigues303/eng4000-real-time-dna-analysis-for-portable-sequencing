@@ -43,7 +43,7 @@ Throughput is also shown relative to a theoretical full-channel MinION input rat
 
 - **Small workload:** D1 contains only 59 reads, with one recorded result per configuration. Startup, model loading, caching, and automatic tuning can distort short-run comparisons.
 - **Uneven measurements:** Complete-command timing, environment details, memory scope, and power-measurement boundaries were not captured consistently. The recorded power values cannot be used to derive reliable energy per run from stage times alone.
-- **Incomplete provenance:** The original runs lack input hashes and some configuration details. Model architecture, parameter count, and backend numerical precision are not fully verified in the [model record](../models/dorado-hac-v6.md).
+- **Incomplete run provenance:** The original runs lack input hashes and some effective configuration details. The [model record](../models/dorado-hac-v6.md) documents architecture, parameter count and storage precision from the official model archive, with runtime types from Dorado v2.1.2 source. The historical Apple M2 logs are needed to confirm its execution path.
 - **RTX 3070 Mobile record:** This result is filed as DORADO-006 because DORADO-004 identifies the modified-base test in the experiment registry. An earlier report reused DORADO-004 for the mobile GPU result; its original run card and date remain unavailable.
 
 ## Next Steps

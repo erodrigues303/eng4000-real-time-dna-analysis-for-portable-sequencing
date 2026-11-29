@@ -13,11 +13,11 @@ These gaps are evidence limitations, not invitations to infer values. `TBD — n
 
 ## Models and compatibility
 
-- Every model: verified parameter count, weights hash, training corpus/splits, exact artefact/source, licence/redistribution terms and complete architecture remain missing.
-- Dorado HAC v6: verify the reported seven flstm_softout layers and CRF state_len 4 against pinned config/source, remaining blocks, backend storage/compute precision, decoder settings, supported sampling rate, overlap and automatic batch choices on each system.
-- Modified-base model: architecture, parameters, precision, decoder, runtime details and target-label validation; verify MM/ML tags and modification ground truth.
-- Blitz network 64: complete layer structure, numerical types, decoder implementation, chunks/overlap, chemistry/motor support and weight checksum; identify exact TX2 port model/build.
-- Slorado: full HAC v5 identifier/chemistry, code version/commit, architecture/precision/runtime and converted input identity.
+- The [model catalogue](../models/README.md) documents the architecture, parameter counts and artifact hashes for SoCall, Dorado HAC v6, its modified-base companion and upstream Blitz network 64. The public Slorado HAC v5 candidate is also characterized.
+- Dorado HAC v6: recover historical model directories and BAM headers from the original hosts. Confirm effective overlap, decoder options, batch size and the Apple M2 execution path from run logs.
+- Modified-base model: recover DORADO-004 BAM to verify MM/ML tags, and document modification ground truth before scoring accuracy.
+- Blitz network 64: recover the TX2 port revision, its installed `rnn64.txt` checksum, and the actual numerical path or compiler/build details.
+- Slorado: recover the version/build, command with model directory and model files from the RTX 4070 run to confirm the public candidate. The converted input identity also remains open.
 - Coral: exact model/version/weights, architecture depth/parameters, chemistry/sample rate, training data and CPU feasibility. Source review is not execution.
 - Bonito: reviewed configurations are not a uniquely identified tested model; historical platform restrictions need version-pinned verification before deployment.
 - SoCall: training-data provenance, original training normalization and private implementation revisions remain open. The repository records D5 reference scores and TX2 stage timing for baseline and optimized variants (SOCALL-001–021). Kernel-level profiling, sustained streaming and fixed-point validation remain open.

@@ -18,7 +18,7 @@ The team comprises Eric Rodrigues, Matthew Magana, Ege Yesilyurt, Brian Changkit
 
 ### Why speed matters for portable sequencing
 
-Basecalling can run after sequencing on saved signal or during sequencing as new measurements arrive. During a live run, many pores produce signal at once. If the computer processes that signal more slowly than the sequencer produces it, unprocessed data builds up and results arrive later. For a portable setup, the computer also has to work within its memory and power limits while producing accurate reads. [Live and post-run basecalling](https://nanoporetech.com/platform/technology/basecalling)
+Basecalling can run after sequencing on saved signal or during sequencing as new measurements arrive. During a live run, many pores produce signal at once. If the computer processes that signal more slowly than the sequencer produces it, unprocessed data builds up and results arrive later. For a portable setup, the computer also has to work within its memory and power limits while producing accurate reads.
 
 In our results, **samples per second** describes how much raw signal the computer processes. **Bases per second** describes how many DNA letters it outputs.
 
