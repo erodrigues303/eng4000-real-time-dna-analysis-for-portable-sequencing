@@ -1,7 +1,5 @@
 # matthew-4070
 
-Generated from `matthew-4070.json`; edit the JSON and rerun the renderer.
-
 | Field | Recorded value |
 |---|---|
 | system id | matthew-4070 |
@@ -15,7 +13,6 @@ Generated from `matthew-4070.json`; edit the JSON and rerun the renderer.
 | driver | TBD — needs verification |
 | jetpack | TBD — needs verification |
 | power mode | TBD — needs verification |
-| provenance | ["B p.8"] |
-| limitations | ["DORADO-003/004; CPU and detailed inventory missing."] |
+| limitations | DORADO-003/004; CPU and detailed inventory missing. |
 
-Source IDs refer to the [evidence register](../docs/sources.md). Unknown fields are not inferred from product names or chemistry.
+<small>Sources: B p.8. Source IDs are listed in the [evidence register](../docs/sources.md). Fields marked TBD are unverified and are not inferred from product names or chemistry.</small>

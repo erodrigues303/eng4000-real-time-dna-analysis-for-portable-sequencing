@@ -1,7 +1,5 @@
 # jetson-tx2
 
-Generated from `jetson-tx2.json`; edit the JSON and rerun the renderer.
-
 | Field | Recorded value |
 |---|---|
 | system id | jetson-tx2 |
@@ -15,7 +13,6 @@ Generated from `jetson-tx2.json`; edit the JSON and rerun the renderer.
 | driver | TBD — needs verification |
 | jetpack | TBD — needs verification |
 | power mode | TBD — needs verification |
-| provenance | ["P pp.15–16", "U"] |
-| limitations | ["CPU-only owned Blitz port tested. Modern Dorado compatibility must not be assumed.", "Power mode, clocks, temperature and affinity unrecorded. INA3221 VDD_IN scaling requires verification."] |
+| limitations | CPU-only owned Blitz port tested. Modern Dorado compatibility must not be assumed.<br>Power mode, clocks, temperature and affinity unrecorded. INA3221 VDD_IN scaling requires verification. |
 
-Source IDs refer to the [evidence register](../docs/sources.md). Unknown fields are not inferred from product names or chemistry.
+<small>Sources: P pp.15–16; U. Source IDs are listed in the [evidence register](../docs/sources.md). Fields marked TBD are unverified and are not inferred from product names or chemistry.</small>

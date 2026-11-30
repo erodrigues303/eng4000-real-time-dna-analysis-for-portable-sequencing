@@ -138,5 +138,33 @@
       "SOCALL-021"
     ],
     "tables": []
+  },
+  "benchmarking/d5-basecaller-comparison.md": {
+    "title": "Basecaller Speed and Accuracy on D5",
+    "experiments": [
+      "BLITZ-007",
+      "BLITZ-008",
+      "BLITZ-010",
+      "SOCALL-002",
+      "SOCALL-011",
+      "SOCALL-021"
+    ],
+    "tables": []
+  },
+  "socall/optimization-path.md": {
+    "title": "From Baseline to Real Time: SoCall Optimization Path",
+    "experiments": [
+      "SOCALL-004",
+      "SOCALL-005",
+      "SOCALL-010",
+      "SOCALL-011",
+      "SOCALL-013",
+      "SOCALL-015",
+      "SOCALL-018",
+      "SOCALL-019",
+      "SOCALL-020",
+      "SOCALL-021"
+    ],
+    "tables": []
   }
 }

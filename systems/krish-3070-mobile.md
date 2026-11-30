@@ -1,7 +1,5 @@
 # krish-3070-mobile
 
-Generated from `krish-3070-mobile.json`; edit the JSON and rerun the renderer.
-
 | Field | Recorded value |
 |---|---|
 | system id | krish-3070-mobile |
@@ -15,7 +13,6 @@ Generated from `krish-3070-mobile.json`; edit the JSON and rerun the renderer.
 | driver | TBD — needs verification |
 | jetpack | TBD — needs verification |
 | power mode | TBD — needs verification |
-| provenance | ["B p.8", "P p.13"] |
-| limitations | ["GPU VRAM and power limit TBD. DORADO-006 canonical ID; conflicting report aliases preserved."] |
+| limitations | GPU VRAM and power limit TBD. DORADO-006 canonical ID; conflicting report aliases preserved. |
 
-Source IDs refer to the [evidence register](../docs/sources.md). Unknown fields are not inferred from product names or chemistry.
+<small>Sources: B p.8; P p.13. Source IDs are listed in the [evidence register](../docs/sources.md). Fields marked TBD are unverified and are not inferred from product names or chemistry.</small>

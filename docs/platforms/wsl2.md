@@ -10,4 +10,4 @@ Source: B pp.4,7–8,11–15; see [register](../sources.md).
 
 These are reported dependency versions, not a tested installation recipe. Recover exports and exact build commands. Record WSL/kernel/filesystem placement and thread affinity. GNU Time covers guest command time/RSS; HWiNFO host timestamps require America/Toronto to UTC alignment. Do not attribute host package power solely to the guest process.
 
-No install commands were present in the supplied reports. Recover original notes before turning this page into an executable recipe.
+Commands for running each basecaller are in the [run guide](../../resources/reproduce.md).

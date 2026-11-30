@@ -69,7 +69,7 @@ B is referenced as November 2026 by P p.20; its own exact issue date is unknown.
 | B p.10 says modified-base tags reported but confirmation outstanding | MM/ML presence remains unverified. |
 | B reports retained raw artifacts, but none are supplied | List expected evidence; no invented raw files, hashes, commands or per-run values. |
 
-Detailed gaps and suggested issues: [gaps](gaps.md). External methodology references inform future design only, not historical measurements.
+External methodology references inform future design only, not historical measurements.
 
 ## Model artifact verification
 

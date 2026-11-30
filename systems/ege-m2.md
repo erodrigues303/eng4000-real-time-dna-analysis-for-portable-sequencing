@@ -1,7 +1,5 @@
 # ege-m2
 
-Generated from `ege-m2.json`; edit the JSON and rerun the renderer.
-
 | Field | Recorded value |
 |---|---|
 | system id | ege-m2 |
@@ -15,7 +13,6 @@ Generated from `ege-m2.json`; edit the JSON and rerun the renderer.
 | driver | TBD — needs verification |
 | jetpack | TBD — needs verification |
 | power mode | TBD — needs verification |
-| provenance | ["B pp.8,17", "E"] |
-| limitations | ["Unified memory is not dedicated GPU VRAM. No power data. Laptop development machine: timings are not embedded performance results."] |
+| limitations | Unified memory is not dedicated GPU VRAM. No power data. Laptop development machine: timings are not embedded performance results. |
 
-Source IDs refer to the [evidence register](../docs/sources.md). Unknown fields are not inferred from product names or chemistry.
+<small>Sources: B pp.8,17; E. Source IDs are listed in the [evidence register](../docs/sources.md). Fields marked TBD are unverified and are not inferred from product names or chemistry.</small>

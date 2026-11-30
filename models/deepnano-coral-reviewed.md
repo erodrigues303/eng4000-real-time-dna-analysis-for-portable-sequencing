@@ -18,7 +18,6 @@
 | weights source | TBD — needs verification |
 | weights sha256 | TBD — needs verification |
 | status | review-only |
-| provenance | ["B p.7", "P p.7"] |
-| limitations | ["Source review only; exact model/weights, chemistry, parameters and version TBD.", "Edge TPU not available to team; CPU fallback untested."] |
+| limitations | Source review only; exact model/weights, chemistry, parameters and version TBD.<br>Edge TPU not available to team; CPU fallback untested. |
 
-Source IDs refer to the [evidence register](../docs/sources.md). Unknown fields are not inferred from product names or chemistry.
+<small>Sources: B p.7; P p.7. Source IDs are listed in the [evidence register](../docs/sources.md). Fields marked TBD are unverified and are not inferred from product names or chemistry.</small>

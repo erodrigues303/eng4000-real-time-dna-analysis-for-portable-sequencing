@@ -12,7 +12,7 @@ Establish an embedded CPU baseline for DeepNano-Blitz and compare its recorded-f
 
 ## Work Performed
 
-The team adapted Blitz's CPU math-library path from x86 MKL to an ARM64 BLAS backend for its Python/Rust extension. Single-read debug and release checks preceded the full-dataset trials. The exact patch, linked library version, build commands and upstream commit remain unavailable. [Port record](../ports/README.md)
+The team adapted Blitz's CPU math-library path from x86 MKL to an ARM64 BLAS backend for its Python/Rust extension. Single-read debug and release checks preceded the full-dataset trials. The exact patch, linked library version, build commands and upstream commit remain unavailable.
 
 ## Experimental Setup / Methodology
 

@@ -1,7 +1,5 @@
 # jetson-tx2-jp466
 
-Generated from `jetson-tx2-jp466.json`; edit the JSON and rerun the renderer.
-
 | Field | Recorded value |
 |---|---|
 | system id | jetson-tx2-jp466 |
@@ -15,7 +13,6 @@ Generated from `jetson-tx2-jp466.json`; edit the JSON and rerun the renderer.
 | driver | L4T R32.7.6 BSP (GCID 38171779) |
 | jetpack | 4.6.6 (nvidia-jetpack 4.6.6-b24); cuDNN 8.2.1.32; TensorRT 8.2.1.9 |
 | power mode | MAXN (nvpmodel -m 0) with jetson_clocks; fan mode unset (jetson_clocks drives fan) |
-| provenance | ["M"] |
-| limitations | ["Same physical board as the historical jetson-tx2 record (BLITZ-009) but a different OS/BSP; results are not interchangeable with BLITZ-009.", "INA3221 VDD_IN scaling not independently calibrated against a wall meter.", "Idle VDD_IN about 3.29 W in MAXN with jetson_clocks (tegrastats, 23 s, 2026-11-20); not comparable to the historical 0.979 W idle reading taken under R28.2.1 and an unknown power mode."] |
+| limitations | Same physical board as the historical jetson-tx2 record (BLITZ-009) but a different OS/BSP; results are not interchangeable with BLITZ-009.<br>INA3221 VDD_IN scaling not independently calibrated against a wall meter.<br>Idle VDD_IN about 3.29 W in MAXN with jetson_clocks (tegrastats, 23 s, 2026-11-20); not comparable to the historical 0.979 W idle reading taken under R28.2.1 and an unknown power mode. |
 
-Source IDs refer to the [evidence register](../docs/sources.md). Unknown fields are not inferred from product names or chemistry.
+<small>Sources: M. Source IDs are listed in the [evidence register](../docs/sources.md). Fields marked TBD are unverified and are not inferred from product names or chemistry.</small>

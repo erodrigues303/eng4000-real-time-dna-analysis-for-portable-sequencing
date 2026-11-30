@@ -10,4 +10,4 @@ Dorado 2.1.2 ran on GTX 1060 3 GB, RTX 4070 12 GB and RTX 3070 Mobile; CPU execu
 
 Exact installation commands, OS builds, CUDA/driver, tool commits and environment exports are TBD. Do not infer telemetry scope from the GPU name. RTX 4070 Ti on Brian's machine was unused for Blitz.
 
-No install commands were present in the supplied reports. Recover original notes before turning this page into an executable recipe.
+Commands for running each basecaller are in the [run guide](../../resources/reproduce.md).

@@ -25,6 +25,7 @@ The 512-channel references are 2,048,000 samples/s at D5’s 4 kHz and 2,560,000
 
 | Investigation | What the team found |
 |---|---|
+| [From Baseline to Real Time: SoCall Optimization Path](optimization-path.md) | Summary of every step, with throughput, stage-time and GPU-versus-CPU charts. |
 | <span id="architecture-and-implementation"></span>[SoCall Bring-up and Jetson TX2 Baseline](tx2-baseline.md) | Established the original FP32 pipeline and identified decoding as a major bottleneck. |
 | <span id="greedy-decode-vectorisation-tx2-d1"></span>[Removing the Greedy CTC Decoding Bottleneck](greedy-decoder.md) | Nearly doubled throughput with byte-identical FASTQ output. |
 | <span id="batchnorm-folding-and-fp16-tx2-d1-and-d5"></span>[BatchNorm Folding and PyTorch FP16 on Jetson TX2](folding-and-precision.md) | Folding improved throughput. PyTorch FP16 slowed inference on this TX2. |

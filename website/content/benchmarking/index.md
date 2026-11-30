@@ -4,14 +4,14 @@ Technical investigations into nanopore basecalling performance, accuracy, energy
 
 ## Benchmark summary
 
-| Question | Result and measurement scope | Supporting evidence |
+| Question | Result | Supporting evidence |
 |---|---|---|
-| **How does Dorado throughput vary across hardware?** | The 59-read D1 test used the same named HAC model on CPU, NVIDIA CUDA, and Apple Metal. The RTX 4070 reached 19.95 million samples/s during the reported basecalling interval. The complete command took about 12 s. Input hashes and consistent end-to-end timing are missing from these early records. | [Hardware results](hardware-throughput.md) · [D1 input](../datasets/D1.md) |
-| **How do the basecallers score against a common reference?** | On the 4,467 D5 read IDs, Blitz reached 88.09% median mapped-read identity. The latest SoCall TX2 output reached 79.38%. The analysis covers one isolate, reports mapping rate separately, and measures read-level identity. | [Accuracy distributions, paired analysis, and per-read data](d5-accuracy.md) · [D5 input and reference](../datasets/D5.md) |
-| **How fast does SoCall process a large workload on the Jetson TX2?** | The FP16-enabled TensorRT engine reached 1.821 million samples/s in one D5 pass from FAST5 reading through FASTQ writing. Setup, indexing, and warm-up were outside the timed pass. This is 88.9% of the theoretical 512-channel input rate at 4 kHz. Sustained arrivals and backlog are still unmeasured. | [TX2 runtime comparison](../socall/tensorrt-throughput.md) · [SOCALL-021 run record](../experiments/SOCALL-021.md) |
-| **What power and memory did the hardware use?** | The same SoCall D5 experiment recorded 9.57 W average at TX2 module input over the telemetry capture, which included setup and warm-up, and 3,532 MiB peak process RSS. Blitz’s desktop power trial measured CPU-package power in a separate session. Compare power only when the electrical boundary and measurement window match. | [SoCall TX2 telemetry](../socall/tensorrt-throughput.md#power-and-memory) · [Blitz power and energy](cpu-parallelism.md) |
+| **How does Dorado throughput vary across hardware?** | On the 59-read D1 sample, the RTX 4070 reached 19.95 million samples/s, 779% of real-time at 5 kHz; CPU-only execution reached 0.26%. Early runs lack input hashes and full-command timing. | [Hardware results](hardware-throughput.md) · [D1 input](../datasets/D1.md) |
+| **How do the basecallers compare on the same reads?** | On the 4,467 D5 reads, Blitz reached 88.09% median identity at about twice real-time on a desktop CPU; SoCall reached 79.38% at 88.9% of real-time on the Jetson TX2. The hardware differs between the two. | [Speed and accuracy on D5](d5-basecaller-comparison.md) · [Per-read accuracy](d5-accuracy.md) |
+| **Can SoCall keep up with a MinION on the Jetson TX2?** | The TensorRT FP16 engine processed D5 at 1.821 million samples/s, 88.9% of the 512-channel 4 kHz rate, about twice the earlier TX2 result. Sustained streaming is still untested. | [SoCall optimization path](../socall/optimization-path.md) · [SOCALL-021](../experiments/SOCALL-021.md) |
+| **What power did the hardware use?** | SoCall averaged 9.57 W at TX2 module input on D5; Blitz averaged 70 W of CPU-package power on the desktop. The boundaries differ, and the TX2 capture includes setup and warm-up. | [SoCall TX2 telemetry](../socall/tensorrt-throughput.md#power-and-memory) · [Blitz power and energy](cpu-parallelism.md) |
 
-Use the [experiment registry](../experiments/index.md) to find configurations and available run artifacts. The [historical result tables](../evidence/index.md) preserve measurements transcribed from project reports. The [reproduction guide](../resources/reproduce.md) describes which commands are available and what a rerun requires. See [benchmark methodology](../docs/methodology.md) for timing, accuracy, and power definitions, and [MLCommons Benchmark Development](../docs/mlcommons-alignment.md) for the proposed workload design.
+Use the [experiment registry](../experiments/index.md) to find configurations and available run artifacts. The [run guide](../resources/reproduce.md) has the commands to repeat them. See [benchmark methodology](../docs/methodology.md) for timing, accuracy, and power definitions, and [MLCommons Benchmark Development](../docs/mlcommons-alignment.md) for the proposed workload design.
 
 ## Technical Investigations
 
@@ -55,5 +55,6 @@ Use the [experiment registry](../experiments/index.md) to find configurations an
 > | Investigation | Scope |
 > |---|---|
 > | [DeepNano-Blitz vs SoCall: Reference Accuracy on D5](d5-accuracy.md) | Reference mapping and identity on D5, including the Jetson TX2 TensorRT follow-up |
+> | [Basecaller Speed and Accuracy on D5](d5-basecaller-comparison.md) | Throughput, accuracy and power for every basecaller run on D5, in one table |
 
 ---

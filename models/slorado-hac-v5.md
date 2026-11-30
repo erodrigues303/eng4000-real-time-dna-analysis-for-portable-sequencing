@@ -10,7 +10,7 @@
 | parameter count | 6425328 |
 | numerical precision | The 27 weight and bias tensors in the public archive are FP32. The historical Slorado process's runtime tensor and accumulator types remain unverified. |
 | decoder | The inspected model uses a CRF head with state length 4, blank score 2.0 and score clamping. Effective Slorado decoder settings for the run are unverified. |
-| framework runtime | Dorado-derived engine on NVIDIA RTX 4070 with BLOW5 input and FASTQ output per P pp.14–15. The v0.7.0 release offers an x86_64 Linux CUDA binary. |
+| framework runtime | Dorado-derived engine on NVIDIA RTX 4070 with BLOW5 input and FASTQ output. The v0.7.0 release offers an x86_64 Linux CUDA binary. |
 | target chemistry | R10.4.1 / E8.2 / 400 bases/s for the release-listed model |
 | sampling rate hz | 5000 |
 | chunk input assumptions | The inspected model config specifies a 10,000-sample chunk and 500-sample overlap. Effective run settings are unverified. |
@@ -18,7 +18,6 @@
 | weights source | Official Oxford Nanopore HAC v5.0.0 CDN model ZIP, listed for Slorado v0.7.0. SHA-256 identifies the inspected public ZIP and matches the Dorado v2.1.2 catalogue. |
 | weights sha256 | b09d5c73d403c44d0d3e3cefb5ddc5bcee1f3d8cec4efd0872c16a32eba5ff41 |
 | status | historical-preliminary |
-| provenance | ["B p.16", "P pp.14–15", "Team account of using the latest BonsonW release; upstream v0.7.0 release notes, tag commit 0282d91b588509a87a3926251eb6b3ec11531ba2", "Official Oxford Nanopore HAC v5.0.0 archive config.toml and tensor metadata"] |
-| limitations | ["The run date and original Slorado version output are unavailable. The release tag is inferred from the team's description. The model details and checksum describe the matching public archive. Recover the original command and model directory to confirm the version and weights used on the RTX 4070.", "Compared against Dorado HAC v6.0.0 with a different output format; cannot isolate file-format impact."] |
+| limitations | The run date and original Slorado version output are unavailable. The release tag is inferred from the team's description. The model details and checksum describe the matching public archive. Recover the original command and model directory to confirm the version and weights used on the RTX 4070.<br>Compared against Dorado HAC v6.0.0 with a different output format; cannot isolate file-format impact. |
 
-Source IDs refer to the [evidence register](../docs/sources.md). Unknown fields are not inferred from product names or chemistry.
+<small>Sources: B p.16; P pp.14–15; Team account of using the latest BonsonW release; upstream v0.7.0 release notes, tag commit 0282d91b588509a87a3926251eb6b3ec11531ba2; Official Oxford Nanopore HAC v5.0.0 archive config.toml and tensor metadata. Source IDs are listed in the [evidence register](../docs/sources.md). Fields marked TBD are unverified and are not inferred from product names or chemistry.</small>

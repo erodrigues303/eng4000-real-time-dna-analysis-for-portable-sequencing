@@ -18,7 +18,6 @@
 | weights source | Official Oxford Nanopore Dorado CDN model ZIP. SHA-256 identifies the complete ZIP and matches the Dorado v2.1.2 model registry. |
 | weights sha256 | 18f94133f6f9eaf5f38eb3c8cf9c25a37370c50ca9acba3b188d576e629dd6f3 |
 | status | historical-preliminary |
-| provenance | ["B pp.7,10", "Official Dorado model archive config.toml and tensor metadata; Dorado v2.1.2 models.cpp and modbase source"] |
-| limitations | ["The parameter count covers this companion only and excludes the 262,144-entry refinement lookup. It runs alongside dorado-hac-v6.", "Public release archive inspected. Original model files and BAM from DORADO-004 are still needed to verify artifact and output identity.", "MM/ML tags reported but verification outstanding; no modified-base ground-truth accuracy."] |
+| limitations | The parameter count covers this companion only and excludes the 262,144-entry refinement lookup. It runs alongside dorado-hac-v6.<br>Public release archive inspected. Original model files and BAM from DORADO-004 are still needed to verify artifact and output identity.<br>MM/ML tags reported but verification outstanding; no modified-base ground-truth accuracy. |
 
-Source IDs refer to the [evidence register](../docs/sources.md). Unknown fields are not inferred from product names or chemistry.
+<small>Sources: B pp.7,10; Official Dorado model archive config.toml and tensor metadata; Dorado v2.1.2 models.cpp and modbase source. Source IDs are listed in the [evidence register](../docs/sources.md). Fields marked TBD are unverified and are not inferred from product names or chemistry.</small>

@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "website"))
 from experiment_reports import compact_table, experiment_page, json_artifact, tx2_pass_rates, tx2_process_artifacts
 from validate_metadata import main as validate_metadata
 from render_summaries import evidence_table_body, outputs
+import charts
 
 
 def read(path):
@@ -47,6 +48,85 @@ def socall_milestones(records):
                      f"{rate / 2_048_000:.2%}", f"{rate / 2_560_000:.2%}" if records[eid]["dataset_id"] == "D1" else "—",
                      scope))
     return compact_table(["Experiment", "Samples/s", "4 kHz target", "5 kHz target", "Timed workload"], rows)
+
+
+def tx2_rate(record):
+    return mean(tx2_pass_rates(tx2_process_artifacts(record, ROOT, "run-stats_")))
+
+
+def tx2_stages(record):
+    stats = tx2_process_artifacts(record, ROOT, "run-stats_")
+    return {name: sum(s["stage_seconds"][name] for s in stats) for name in stats[0]["stage_seconds"]}
+
+
+def d5_comparison(records, tables, scoring):
+    """Wick-style D5 comparison: every basecaller on the same reads, speed and accuracy side by side.
+    Values come from the evidence tables and recorded run artifacts; nothing is typed in by hand."""
+    samples = read("datasets/D5.json")["signal_sample_count"]
+    walls = [float(row[1]) for row in tables["blitz007"]["rows"] if row[0].isdigit()]
+    blitz_power = next(row for row in tables["blitz-power"]["rows"] if row[0].startswith("BLITZ-008"))
+    rows = [dict(name="DeepNano-Blitz net64, beam 5", hardware="Ryzen 7 7800X3D CPU, 8 threads", cls="c2",
+                 rate=samples / mean(walls), identity=scoring["BLITZ-010"]["median_identity"],
+                 mapped=scoring["BLITZ-010"]["mapped_fraction"],
+                 power=f"{blitz_power[4].split(' / ')[0]} W CPU package",
+                 links="[BLITZ-007](../experiments/BLITZ-007.md) · [BLITZ-008](../experiments/BLITZ-008.md) · [BLITZ-010](../experiments/BLITZ-010.md)"),
+            dict(name="SoCall, beam 5", hardware="Apple M2 laptop (accuracy only)", cls="c4", rate=None,
+                 identity=scoring["SOCALL-002"]["median_identity"], mapped=scoring["SOCALL-002"]["mapped_fraction"],
+                 power=None, links="[SOCALL-002](../experiments/SOCALL-002.md)")]
+    for eid, name in [("SOCALL-011", "SoCall, PyTorch FP32, greedy"), ("SOCALL-021", "SoCall, TensorRT FP16, greedy")]:
+        power = tx2_process_artifacts(records[eid], ROOT, "power-summary_")[-1]
+        accuracy = json_artifact(records[eid], ROOT, "accuracy.json")
+        rows.append(dict(name=name, hardware="Jetson TX2 GPU (MAXN)", cls="c1", rate=tx2_rate(records[eid]),
+                         identity=accuracy["median_identity"], mapped=accuracy["mapped_fraction"],
+                         power=f"{power['avg_VDD_IN_W']:.2f} W TX2 module input",
+                         links=f"[{eid}](../experiments/{eid}.md)"))
+    write("assets/d5-comparison.svg", charts.speed_and_identity(rows, 2_048_000))
+    return compact_table(
+        ["Basecaller and model", "Hardware", "Samples/s", "MinION real-time (4 kHz)", "Median read identity", "Reads mapped", "Average power", "Records"],
+        [(r["name"], r["hardware"], f"{r['rate']:,.0f}" if r["rate"] else "—",
+          f"{r['rate'] / 2_048_000:.1%}" if r["rate"] else "—", f"{r['identity']:.2%}",
+          f"{r['mapped']:.2%}", r["power"] or "—", r["links"]) for r in rows])
+
+
+SOCALL_STEPS = [  # (label, detail, D1 experiment, D5 experiment)
+    ("Original pipeline", "PyTorch FP32, Python greedy decode", "SOCALL-004", None),
+    ("Vectorized GPU decode", "Exact output, byte-identical FASTQ", "SOCALL-010", "SOCALL-011"),
+    ("BatchNorm folded", "PyTorch FP32", "SOCALL-013", "SOCALL-015"),
+    ("TensorRT FP32", "Folded model, ONNX export", "SOCALL-018", "SOCALL-020"),
+    ("TensorRT FP16", "FP16-enabled engine", "SOCALL-019", "SOCALL-021"),
+]
+STAGE_GROUPS = [("Inference", "c1", ["inference"]), ("Greedy decode", "c3", ["decode"]),
+                ("Read input and normalize", "c2", ["read_io", "normalize"]),
+                ("Other", "c4", ["chunk", "h2d", "d2h", "stitch", "write"])]
+
+
+def socall_path(records):
+    """Charts and tables for the SoCall optimization summary, all from TX2 run artifacts."""
+    rate = {eid: tx2_rate(records[eid]) for _, _, d1, d5 in SOCALL_STEPS for eid in (d1, d5) if eid}
+    link = lambda eid: f"[{rate[eid]:,.0f}](../experiments/{eid}.md)"
+    write("assets/socall-optimization-path.svg", charts.optimization_path(
+        [(n, d, rate[d1], rate.get(d5)) for n, d, d1, d5 in SOCALL_STEPS], 2_048_000))
+    steps = compact_table(
+        ["Step", "D1 samples/s", "D1, % of real-time", "D5 samples/s", "D5, % of real-time"],
+        [(n, link(d1), f"{rate[d1] / 2_048_000:.1%}", link(d5) if d5 else "—",
+          f"{rate[d5] / 2_048_000:.1%}" if d5 else "—") for n, _, d1, d5 in SOCALL_STEPS])
+    runs = [("Original pipeline", "SOCALL-004, D1", "SOCALL-004"), ("Vectorized GPU decode", "SOCALL-010, D1", "SOCALL-010"),
+            ("TensorRT FP16", "SOCALL-019, D1", "SOCALL-019"), ("TensorRT FP16", "SOCALL-021, D5", "SOCALL-021")]
+    shares = {eid: tx2_stages(records[eid]) for _, _, eid in runs}
+    write("assets/socall-stage-shares.svg", charts.stage_shares(
+        [(n, d, shares[eid]) for n, d, eid in runs], STAGE_GROUPS))
+    stage_rows = []
+    for label, _, names in STAGE_GROUPS:
+        stage_rows.append([label] + [f"{sum(shares[eid].get(s, 0) for s in names) / sum(shares[eid].values()):.1%}"
+                                     for _, _, eid in runs])
+    stages = compact_table(["Stage"] + [f"[{eid}](../experiments/{eid}.md)" for _, _, eid in runs], stage_rows)
+    cpu, gpu = tx2_rate(records["SOCALL-005"]), rate["SOCALL-004"]
+    write("assets/socall-gpu-vs-cpu.svg", charts.log_bars(
+        "cpu", "SoCall on the Jetson TX2 GPU versus its CPU",
+        "Signal samples per second for the original pipeline on the TX2 GPU and on its CPU only.",
+        [("TX2 GPU", "SOCALL-004, all 59 D1 reads", gpu, "c1"), ("TX2 CPU only", "SOCALL-005, 5 D1 reads", cpu, "c4")],
+        "Signal samples per second"))
+    return steps, stages, f"{gpu / cpu:,.0f}"
 
 
 def chart(table):
@@ -88,10 +168,13 @@ def on_config(config):
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "website/content", OUT)
     # Explicit public allowlist. PDFs, local evidence, weights and source ports never enter it.
-    paths = [ROOT / "CONTRIBUTING.md"]
-    for folder in ["datasets", "models", "systems", "schemas", "configs/experiments", "configs/scenarios", "results", "results/summaries", "ports"]:
-        paths += [p for p in (ROOT / folder).iterdir() if p.is_file() and p.suffix in {".md", ".json", ".yaml"}]
-    paths += [ROOT / "docs" / name for name in ["methodology.md", "mlcommons-alignment.md", "sources.md", "gaps.md"]]
+    # Internal material (contribution guide, schemas, port notes, the gaps backlog and the
+    # report-transcription summary) stays in the repository but is not published.
+    paths = []
+    for folder in ["datasets", "models", "systems", "configs/experiments", "configs/scenarios", "results", "results/summaries"]:
+        paths += [p for p in (ROOT / folder).iterdir() if p.is_file() and p.suffix in {".md", ".json", ".yaml"}
+                  and p.name != "historical-summary.md"]
+    paths += [ROOT / "docs" / name for name in ["methodology.md", "mlcommons-alignment.md", "sources.md"]]
     paths += list((ROOT / "docs/platforms").glob("*.md"))
     paths += [ROOT / "docs/results/README.md", ROOT / "harness/README.md"]
     # Explicitly reviewed, non-human D5 scoring artifacts; do not publish raw/ broadly.
@@ -140,6 +223,14 @@ def on_config(config):
     report_path.write_text(report.replace("<!-- d5-accuracy:summary -->", summary_table)
                            .replace("<!-- d5-accuracy:paired -->", "\n".join(lines))
                            .replace("<!-- d5-accuracy:tx2 -->", followup), encoding="utf-8")
+    comparison = OUT / "benchmarking/d5-basecaller-comparison.md"
+    comparison.write_text(comparison.read_text(encoding="utf-8").replace(
+        "<!-- d5-comparison:table -->", d5_comparison(records_by_id, tables, scoring)), encoding="utf-8")
+    steps, stages, gpu_ratio = socall_path(records_by_id)
+    path_page = OUT / "socall/optimization-path.md"
+    path_page.write_text(path_page.read_text(encoding="utf-8").replace("<!-- socall-path:steps -->", steps)
+                         .replace("<!-- socall-path:stages -->", stages).replace("<!-- socall-path:gpu-ratio -->", gpu_ratio),
+                         encoding="utf-8")
     landing = OUT / "socall/index.md"
     landing.write_text(landing.read_text(encoding="utf-8").replace(
         "<!-- socall:milestones -->", socall_milestones(records_by_id)), encoding="utf-8")
@@ -191,7 +282,6 @@ def on_config(config):
         rows.append(f'<tr {attrs}><td><a href="{r["id"]}/">{r["id"]}</a></td><td>{r["tool"]}</td><td>{r["system"]}</td><td>{r["dataset"]}</td><td>{"Report command available" if r["command"] else "Command missing"}; {r["artifacts"]}</td></tr>')
     write("experiments/index.md", "# Experiment registry\n Browse and search our benchmarking experiments by basecaller, hardware, or experiment ID.\n\n" + controls + '<noscript><p>Search requires JavaScript. All records remain available below.</p></noscript><table id="registry"><thead><tr><th>Experiment</th><th>Basecaller</th><th>System</th><th>Dataset</th><th>Evidence completeness</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table><p id="empty-state" hidden>No experiments match. Clear a filter or try another term.</p>\n')
     write("assets/experiments.json", json.dumps(registry, indent=2, ensure_ascii=False))
-    write("evidence/index.md", "# Reported evidence tables\n\nThese are secondary report transcriptions, not recovered raw measurements. [Source hashes, page references and conflicts](../docs/sources.md). [Download canonical observations](../results/summaries/report-observations.json).\n\n" + ''.join(table_markup(t) for t in tables.values()))
     write("models/index.md", (ROOT / "models/README.md").read_text(encoding="utf-8"))
     for folder, kind in [("datasets", "dataset"), ("systems", "system")]:
         lines = [f"# {folder.capitalize()} catalogue", "", "Generated from canonical JSON. Unknown properties remain explicitly unverified.", ""]

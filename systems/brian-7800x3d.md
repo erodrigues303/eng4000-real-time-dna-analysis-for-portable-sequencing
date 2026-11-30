@@ -1,7 +1,5 @@
 # brian-7800x3d
 
-Generated from `brian-7800x3d.json`; edit the JSON and rerun the renderer.
-
 | Field | Recorded value |
 |---|---|
 | system id | brian-7800x3d |
@@ -15,7 +13,6 @@ Generated from `brian-7800x3d.json`; edit the JSON and rerun the renderer.
 | driver | TBD — needs verification |
 | jetpack | TBD — needs verification |
 | power mode | TBD — needs verification |
-| provenance | ["B pp.4,8"] |
-| limitations | ["WSL version/kernel, actual memory clock and host inventory TBD. CPU package power excludes other computer loads."] |
+| limitations | WSL version/kernel, actual memory clock and host inventory TBD. CPU package power excludes other computer loads. |
 
-Source IDs refer to the [evidence register](../docs/sources.md). Unknown fields are not inferred from product names or chemistry.
+<small>Sources: B pp.4,8. Source IDs are listed in the [evidence register](../docs/sources.md). Fields marked TBD are unverified and are not inferred from product names or chemistry.</small>

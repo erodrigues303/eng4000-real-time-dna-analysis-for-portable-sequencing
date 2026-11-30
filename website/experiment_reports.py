@@ -230,7 +230,6 @@ def experiment_page(record, report, system, dataset, models, selectors, tables, 
 
     if dataset:
         dataset_id = record["dataset_id"]
-        source = dataset["source"]
         url = re.search(r"https?://[^\s;]+", dataset["download_reference"] or "")
         source_url = url.group() if url else None
         if dataset_id == "D1":
@@ -247,11 +246,10 @@ def experiment_page(record, report, system, dataset, models, selectors, tables, 
         input_details = [input_format, f"{reads:,} reads" if reads is not None else None,
                          f"{samples:,} signal samples" if samples is not None else None]
         summary.extend([
-            ("Dataset", f"[{dataset_id} · {dataset['name']}](../datasets/{dataset_id}.md)"),
-            ("Dataset source", f"[{source}]({source_url})" if source_url else source),
+            ("Dataset", f"[{dataset_id} · {dataset['name']}](../datasets/{dataset_id}.md)"
+             + (f" · [source]({source_url})" if source_url else "")),
             ("Input", " · ".join(part for part in input_details if part)),
             ("Chemistry", dataset["chemistry"]),
-            ("Acquisition kit", dataset["kit_model"].removeprefix("Inspected file: ") if dataset["kit_model"] else None),
             ("Sampling rate", f"{dataset['sampling_frequency_hz']:,} Hz" if dataset["sampling_frequency_hz"] else None),
         ])
         if dataset_id == "D5" and (eid in scoring or eid in TX2_SESSION_IDS):
@@ -268,9 +266,12 @@ def experiment_page(record, report, system, dataset, models, selectors, tables, 
         decoder = "CTC beam search" if settings["beam_size"] else "Greedy CTC"
         if report.get("decode"):
             decoder += f" · {report['decode']}"
-        summary.extend([("Decoder", decoder), ("Precision", "FP32"), ("Normalization", "Per-read median / MAD")])
+        precision = {"fp32": "FP32", "fp16": "FP16 (PyTorch; log-softmax in FP32)",
+                     "tensorrt-fp32": "FP32 (TensorRT engine)", "tensorrt-fp16": "FP16 enabled (TensorRT engine)"}
+        summary.extend([("Decoder", decoder), ("Precision", precision[environment.get("precision") or "fp32"]),
+                        ("Normalization", "Per-read median / MAD")])
     runtime = [f"{label} {environment[key]}" for key, label in [
-        ("python", "Python"), ("torch", "PyTorch"), ("cuda", "CUDA"), ("cudnn", "cuDNN"),
+        ("python", "Python"), ("torch", "PyTorch"), ("cuda", "CUDA"), ("cudnn", "cuDNN"), ("tensorrt", "TensorRT"),
         ("mappy", "mappy"), ("fast-ctc-decode", "fast-ctc-decode")
     ] if environment.get(key)]
     if runtime:

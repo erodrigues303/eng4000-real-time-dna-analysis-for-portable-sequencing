@@ -18,7 +18,6 @@
 | weights source | deepnano2/weights/rnn64.txt in upstream commit 15bd04b94c291debac75823811a2c86820dda589, the revision documented for Brian's follow-up build. SHA-256 is for that text file. |
 | weights sha256 | 3fc26c994c0860eb1c02b97d8552b52e0f3bc4b9835d9f56702c7b3097683a60 |
 | status | historical-preliminary |
-| provenance | ["B pp.7,11–12", "P pp.7,15", "Pinned upstream rnn64.txt matrix dimensions and Rust model, loader, and caller source"] |
-| limitations | ["Parameter count is the sum of all 52 weight and bias arrays in the pinned upstream text file; checked each declared shape against its scalar count.", "Compare the original desktop and TX2 weight-file hashes to the pinned upstream hash. The exact TX2 port revision and local weight identity remain unverified.", "Historical acquisition model names in FAST5 metadata are not this neural network."] |
+| limitations | Parameter count is the sum of all 52 weight and bias arrays in the pinned upstream text file; checked each declared shape against its scalar count.<br>Compare the original desktop and TX2 weight-file hashes to the pinned upstream hash. The exact TX2 port revision and local weight identity remain unverified.<br>Historical acquisition model names in FAST5 metadata are not this neural network. |
 
-Source IDs refer to the [evidence register](../docs/sources.md). Unknown fields are not inferred from product names or chemistry.
+<small>Sources: B pp.7,11–12; P pp.7,15; Pinned upstream rnn64.txt matrix dimensions and Rust model, loader, and caller source. Source IDs are listed in the [evidence register](../docs/sources.md). Fields marked TBD are unverified and are not inferred from product names or chemistry.</small>
